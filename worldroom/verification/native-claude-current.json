@@ -1,0 +1,9 @@
+{
+  "timeUTC": "2026-12-07T20:43:49.367839+00:00",
+  "client": "claude",
+  "version": "2.1.337 (Claude Code)",
+  "authenticated": false,
+  "fixture": "disposable Tern Reach",
+  "inference": "unverified",
+  "reason": "native sign-in required"
+}

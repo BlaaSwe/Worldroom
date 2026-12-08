@@ -1,0 +1,25 @@
+{
+  "widths": [
+    320,
+    390,
+    768,
+    781,
+    990,
+    1024,
+    1440
+  ],
+  "surfaces": 11,
+  "horizontalOverflow": [],
+  "pageErrors": [],
+  "externalRequests": [],
+  "fonts": [
+    [
+      "Bricolage Grotesque",
+      "loaded"
+    ],
+    [
+      "Hedvig Letters Serif",
+      "loaded"
+    ]
+  ]
+}

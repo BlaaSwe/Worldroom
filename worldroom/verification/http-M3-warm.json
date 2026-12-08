@@ -1,0 +1,43 @@
+{
+  "transport": "Uvicorn on loopback, real one-time launch exchange and session cookie, JSON decoded; warm OS cache; no browser rendering",
+  "firstIndexPage_ms": 52.66,
+  "head": "c596f86a-9b7d-44c4-85eb-799ad25d00ba",
+  "indexPage": {
+    "n": 100,
+    "median_ms": 45.49,
+    "p95_ms": 53.64,
+    "max_ms": 60.96
+  },
+  "twoHop100": {
+    "n": 100,
+    "median_ms": 5.61,
+    "p95_ms": 9.47,
+    "max_ms": 10.15
+  },
+  "aliasSearch": {
+    "n": 100,
+    "median_ms": 4.82,
+    "p95_ms": 7.96,
+    "max_ms": 10.08
+  },
+  "historyPage": {
+    "n": 100,
+    "median_ms": 34.5,
+    "p95_ms": 42.53,
+    "max_ms": 49.93
+  },
+  "assetCount": 256,
+  "assetBytes": 2147483648,
+  "historical100": {
+    "n": 100,
+    "median_ms": 58.41,
+    "p95_ms": 69.87,
+    "max_ms": 76.13
+  },
+  "context30": {
+    "n": 100,
+    "median_ms": 266.89,
+    "p95_ms": 318.76,
+    "max_ms": 335.83
+  }
+}

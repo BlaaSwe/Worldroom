@@ -1,0 +1,33 @@
+# Local worlds, recovery data and credentials
+worlds/
+blobs/
+backups/
+.worldroom.lock
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Local runtimes and build caches
+.venv/
+runtime/
+node_modules/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+*.egg-info/
+build/
+/worldroom/dist/
+
+# Release downloads and owner archives
+/Worldroom-Windows-*.sha256
+/Worldroom-Windows-*.verification.json
+*.zip
+!/worldroom/examples/tern-reach.owner.zip
+!/worldroom/tests/fixtures/tern-reach-owner-v1.zip

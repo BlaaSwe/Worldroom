@@ -1,0 +1,69 @@
+{
+  "networkMode": "none",
+  "containerInterfaces": [
+    "lo"
+  ],
+  "externalConnectErrno": 101,
+  "runtime": "Ollama 0.40.21",
+  "transport": "Local HTTP relayed through docker exec to isolated container loopback. Model/API response unmodified.",
+  "cachedModelName": "qwen2.5:1.5b",
+  "cachedModelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+  "temperature": "runtime default",
+  "result": {
+    "fixture": "Tern Reach x1",
+    "branch": "Open Kiln",
+    "inputRevision": "7926a056-d98b-4b63-9fdc-1122d6dc0bc6",
+    "state": "awaiting_review",
+    "model": "qwen2.5:1.5b",
+    "usage": {
+      "input": 1115,
+      "output": 237
+    },
+    "evidence": [
+      {
+        "id": "219ff680-c61b-5d95-a1d9-779a8ed9ad38",
+        "title": "Renewal licenses",
+        "version": "c81802c6-399d-4127-9428-be0122f32bfb"
+      },
+      {
+        "id": "df4831ef-6246-58c6-8170-d3fa017047ba",
+        "title": "School renewal circle",
+        "version": "b5d438ac-a3aa-4967-a078-4f3d6d5618ba"
+      },
+      {
+        "id": "5b9936e2-c7d3-57fa-87ae-dfefaf2e4b0c",
+        "title": "Orrery Guild",
+        "version": "248ff285-3840-40ad-892f-305c60b0f8ab"
+      }
+    ],
+    "finding": {
+      "hypothesis": "The Orrery Guild will lose influence if the Night School also renews liftglass.",
+      "uncertainty": "Whether the Night School will renew liftglass, and how it will affect the Orrery Guild's influence, is unknown.",
+      "evidence": [
+        "219ff680-c61b-5d95-a1d9-779a8ed9ad38",
+        "df4831ef-6246-58c6-8170-d3fa017047ba",
+        "5b9936e2-c7d3-57fa-87ae-dfefaf2e4b0c"
+      ],
+      "assumptions": [
+        "The Orrery Guild will lose influence if the Night School also renews liftglass.",
+        "The renewal circle serving Cairn Quay will affect the Orrery Guild's influence on liftglass."
+      ],
+      "unchecked": [
+        "Assumptions",
+        "Assumptions about the demand for liftglass and alternatives the Orrery Guild might adopt to maintain its influence."
+      ],
+      "evidenceVersions": {
+        "219ff680-c61b-5d95-a1d9-779a8ed9ad38": "c81802c6-399d-4127-9428-be0122f32bfb",
+        "df4831ef-6246-58c6-8170-d3fa017047ba": "b5d438ac-a3aa-4967-a078-4f3d6d5618ba",
+        "5b9936e2-c7d3-57fa-87ae-dfefaf2e4b0c": "248ff285-3840-40ad-892f-305c60b0f8ab"
+      },
+      "support": "cited for human review"
+    },
+    "validation": null,
+    "error": null,
+    "proposal": "6335db5a-f64c-581d-aa9f-de0984088290",
+    "proposedKind": "Finding",
+    "mode": "hypothesis",
+    "worldUnchanged": true
+  }
+}

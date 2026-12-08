@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "operation": "vision",
+  "cases": [
+    {
+      "provider": "ollama",
+      "model": "moondream:1.8b",
+      "modelRevision": "55fc3abd386771e5b5d1bbcc732f3c3f4df6e9f9f08f1131f9cc27ba2d1eec5b",
+      "operation": "vision",
+      "packetHash": "d6b65a954dac397c4e5e19315969212aa86856b1fb501f4d13b0f73a0f46e14a",
+      "inputRevision": "c70ab661-2f33-4619-87cd-a58be3f10724",
+      "providerCallsStarted": 1,
+      "state": "awaiting_review",
+      "jobStartResponseMs": 24.11,
+      "cancelToObservedTerminalMs": null,
+      "jobElapsedMs": 5898.752,
+      "stagedObservation": {
+        "kind": "TraitObservation",
+        "editorial": "proposed",
+        "mode": "observation",
+        "region": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "regionUnits": "normalizedXYWH",
+        "basisVersion": "603d7fae-0f5a-48b3-8651-1f4f7b50b51e",
+        "inputRevision": "c70ab661-2f33-4619-87cd-a58be3f10724",
+        "renditionSha256": "70059e150ef454b41427673661738eeea2786d904ed15ac7f95f6dad1b9177c5",
+        "text": "\nThe image is a blue square with a white border."
+      },
+      "usage": {
+        "input": 1298,
+        "output": 13
+      },
+      "unknownUsage": false,
+      "remoteCancellation": null,
+      "eligiblePixelBytes": 180,
+      "responseLength": 48,
+      "syntheticVisualAnswer": "\nThe image is a blue square with a white border.",
+      "syntheticToolAnswer": null,
+      "error": null,
+      "verified": true
+    }
+  ],
+  "samePacket": true,
+  "worldUnchanged": true,
+  "fixture": "disposable Tern Reach",
+  "approvedMaximums": {
+    "paidInferenceCalls": 0,
+    "paidInputBytes": 0,
+    "paidOutputTokens": 0,
+    "paidImages": 0,
+    "paidInputImages": 0,
+    "paidInputRasterBytes": 0,
+    "paidEmbeddingInputs": 0
+  },
+  "timeUTC": "2026-12-07T21:01:24.469857+00:00",
+  "networkMode": "none",
+  "interfaces": [
+    "lo"
+  ],
+  "outsideConnectErrno": 101,
+  "runtime": "Ollama 0.40.21",
+  "transport": "Local streaming HTTP relayed through docker exec to isolated runtime."
+}

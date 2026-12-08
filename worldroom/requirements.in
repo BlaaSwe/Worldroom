@@ -1,0 +1,6 @@
+fastapi==0.165.2
+uvicorn==0.55.0
+pydantic==2.14.4
+mcp==2.3.0
+keyring==25.7.0
+pillow==13.0.0

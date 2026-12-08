@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "operation": "text",
+  "cases": [
+    {
+      "provider": "ollama",
+      "model": "qwen2.5:1.5b",
+      "modelRevision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "operation": "text",
+      "packetHash": "05c606ef39e229d12d5a7a294ac1326a66e6420e230161b189265dc51f1236e5",
+      "inputRevision": "35f12fa9-5493-4238-9ea1-c2aad9b55cda",
+      "providerCallsStarted": 1,
+      "state": "awaiting_review",
+      "jobStartResponseMs": 22.37,
+      "cancelToObservedTerminalMs": null,
+      "jobElapsedMs": 10940.119,
+      "stagedObservation": null,
+      "usage": {
+        "input": 577,
+        "output": 64
+      },
+      "unknownUsage": false,
+      "remoteCancellation": null,
+      "eligiblePixelBytes": 0,
+      "responseLength": 343,
+      "syntheticVisualAnswer": null,
+      "error": null,
+      "verified": true
+    },
+    {
+      "provider": "ollama",
+      "model": "smollm2:135m",
+      "modelRevision": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+      "operation": "text",
+      "packetHash": "05c606ef39e229d12d5a7a294ac1326a66e6420e230161b189265dc51f1236e5",
+      "inputRevision": "35f12fa9-5493-4238-9ea1-c2aad9b55cda",
+      "providerCallsStarted": 1,
+      "state": "awaiting_review",
+      "jobStartResponseMs": 19.73,
+      "cancelToObservedTerminalMs": null,
+      "jobElapsedMs": 3727.284,
+      "stagedObservation": null,
+      "usage": {
+        "input": 589,
+        "output": 64
+      },
+      "unknownUsage": false,
+      "remoteCancellation": null,
+      "eligiblePixelBytes": 0,
+      "responseLength": 154,
+      "syntheticVisualAnswer": null,
+      "error": null,
+      "verified": true
+    }
+  ],
+  "samePacket": true,
+  "worldUnchanged": true,
+  "fixture": "disposable Tern Reach",
+  "approvedMaximums": {
+    "paidInferenceCalls": 0,
+    "paidInputBytes": 0,
+    "paidOutputTokens": 0,
+    "paidImages": 0,
+    "paidInputImages": 0,
+    "paidInputRasterBytes": 0,
+    "paidEmbeddingInputs": 0
+  },
+  "timeUTC": "2026-12-07T20:54:42.820130+00:00",
+  "networkMode": "none",
+  "interfaces": [
+    "lo"
+  ],
+  "outsideConnectErrno": 101,
+  "runtime": "Ollama 0.40.21",
+  "transport": "Local streaming HTTP relayed through docker exec to isolated runtime."
+}

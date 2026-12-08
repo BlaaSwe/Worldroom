@@ -1,0 +1,21 @@
+{
+  "before": {
+    "terminated": "whole running authenticated Uvicorn process tree",
+    "publishedBeforeRetry": false,
+    "worldHeadAndDraftPreserved": true,
+    "retryWithVerifiedBytesAndSingleReceipt": true
+  },
+  "after": {
+    "terminated": "whole running authenticated Uvicorn process tree",
+    "publishedBeforeRetry": true,
+    "worldHeadAndDraftPreserved": true,
+    "retryWithVerifiedBytesAndSingleReceipt": true
+  },
+  "backup": {
+    "terminatedDuring": "verified-assets phase after the SQLite snapshot",
+    "existingGenerationByteIdentical": true,
+    "partialDestinationPublished": false,
+    "retryRemovedAbandonedStaging": true,
+    "restoredHeadAndAssetVerified": true
+  }
+}

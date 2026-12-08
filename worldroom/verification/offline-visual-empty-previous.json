@@ -1,0 +1,66 @@
+{
+  "status": "failed",
+  "operation": "vision",
+  "cases": [
+    {
+      "provider": "ollama",
+      "model": "moondream:1.8b",
+      "modelRevision": "55fc3abd386771e5b5d1bbcc732f3c3f4df6e9f9f08f1131f9cc27ba2d1eec5b",
+      "operation": "vision",
+      "packetHash": "1cc1b8bb940b41923e694a1f2825d47099c1bcb52601e3298baecd4b2d2d9ce8",
+      "inputRevision": "6b9be060-1c86-417b-aea2-87a151e6a467",
+      "providerCallsStarted": 1,
+      "state": "awaiting_review",
+      "jobStartResponseMs": 56.005,
+      "cancelToObservedTerminalMs": null,
+      "jobElapsedMs": 3211.906,
+      "stagedObservation": {
+        "kind": "TraitObservation",
+        "editorial": "proposed",
+        "mode": "observation",
+        "region": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "regionUnits": "normalizedXYWH",
+        "basisVersion": "79d53295-f063-4a55-9735-8b41b9de29dd",
+        "inputRevision": "6b9be060-1c86-417b-aea2-87a151e6a467",
+        "renditionSha256": "70059e150ef454b41427673661738eeea2786d904ed15ac7f95f6dad1b9177c5",
+        "text": ""
+      },
+      "usage": {
+        "input": 1083,
+        "output": 1
+      },
+      "unknownUsage": false,
+      "remoteCancellation": null,
+      "eligiblePixelBytes": 180,
+      "responseLength": 0,
+      "syntheticVisualAnswer": "",
+      "error": null,
+      "verified": false
+    }
+  ],
+  "samePacket": true,
+  "worldUnchanged": true,
+  "fixture": "disposable Tern Reach",
+  "approvedMaximums": {
+    "paidInferenceCalls": 0,
+    "paidInputBytes": 0,
+    "paidOutputTokens": 0,
+    "paidImages": 0,
+    "paidInputImages": 0,
+    "paidInputRasterBytes": 0,
+    "paidEmbeddingInputs": 0
+  },
+  "timeUTC": "2026-12-07T20:55:13.833836+00:00",
+  "networkMode": "none",
+  "interfaces": [
+    "lo"
+  ],
+  "outsideConnectErrno": 101,
+  "runtime": "Ollama 0.40.21",
+  "transport": "Local streaming HTTP relayed through docker exec to isolated runtime."
+}

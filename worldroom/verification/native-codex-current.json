@@ -1,0 +1,30 @@
+{
+  "timeUTC": "2026-12-07T21:02:17.517878+00:00",
+  "client": "codex",
+  "version": "codex-cli 0.174.0-alpha.17",
+  "authenticated": true,
+  "fixture": "disposable Tern Reach",
+  "inference": "passed",
+  "grant": {
+    "actions": [
+      "context",
+      "propose"
+    ],
+    "maxCalls": 12,
+    "branch": "main"
+  },
+  "trace": [
+    {
+      "action": "context",
+      "reportedProtocol": "2026-07-28"
+    },
+    {
+      "action": "propose",
+      "reportedProtocol": "2026-07-28"
+    }
+  ],
+  "base": "2239cc5c-f31e-454f-b961-296307cf119c",
+  "proposal": "e3bf4c6e-12db-5bfe-b169-90f9e2d4fa52",
+  "review": "51ebef71-3ca7-41e8-bf9b-df331c7f678f",
+  "reopenedSemanticsPassed": true
+}

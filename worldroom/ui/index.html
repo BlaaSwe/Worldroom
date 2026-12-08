@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#1e2438" />
+    <title>Worldroom · Worldbuilding workbench</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/dist/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to workspace</a>
+    <div id="shell">
+      <aside class="rail" id="rail">
+        <div class="rail-head">
+          <a class="brand" href="#notebook"
+            ><img src="/mark.svg" alt="" /> Worldroom</a
+          >
+          <button
+            type="button"
+            class="rail-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="navigation"
+          >
+            Workspace menu
+          </button>
+        </div>
+        <nav id="navigation" aria-label="Workspace"></nav>
+        <div class="rail-foot">
+          <span class="local-dot" aria-hidden="true"></span> On this device
+        </div>
+      </aside>
+      <div class="workspace">
+        <header class="topbar">
+          <div class="project-name">
+            <span id="project">Worldroom</span>
+          </div>
+          <button
+            type="button"
+            class="quick-search"
+            data-action="quick-find"
+            aria-label="Search world"
+            aria-keyshortcuts="Control+k Meta+k"
+            hidden
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <circle cx="10.5" cy="10.5" r="5.5" />
+              <path d="m15 15 5 5" />
+            </svg>
+            <span>Search world</span><kbd>Ctrl K</kbd>
+          </button>
+          <div class="scope" id="scope"></div>
+        </header>
+        <main id="main" tabindex="-1" aria-busy="true">
+          <h1>Opening your workroom…</h1>
+        </main>
+      </div>
+    </div>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <dialog id="modal" aria-labelledby="modal-title"></dialog>
+    <noscript>Enable JavaScript to use this local workroom.</noscript>
+  </body>
+</html>

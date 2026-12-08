@@ -1,0 +1,68 @@
+{
+  "fixture": "Original M3 workload in a separate physical backup plus one settlement with 1200 incident relationships; 240 incoming relationships author-only.",
+  "measurement": "Authenticated loopback Uvicorn GET/POST including HTTP round trip and JSON decoding; warm OS cache.",
+  "httpAcknowledgedBlockCommit": {
+    "n": 100,
+    "median_ms": 36.3,
+    "p95_ms": 40.22,
+    "max_ms": 268.79
+  },
+  "author": {
+    "prepareProjectionAndExact_ms": 194.73,
+    "twoHop100": {
+      "n": 100,
+      "median_ms": 28.75,
+      "p95_ms": 32.64,
+      "max_ms": 48.08
+    },
+    "exactTitle": {
+      "n": 100,
+      "median_ms": 157.34,
+      "p95_ms": 198.77,
+      "max_ms": 204.04
+    }
+  },
+  "player": {
+    "prepareProjectionAndExact_ms": 7884.09,
+    "twoHop100": {
+      "n": 100,
+      "median_ms": 985.95,
+      "p95_ms": 1398.54,
+      "max_ms": 2866.69
+    },
+    "exactTitle": {
+      "n": 100,
+      "median_ms": 124.63,
+      "p95_ms": 157.4,
+      "max_ms": 177.5
+    }
+  },
+  "archiveJobFeedback": [
+    {
+      "startToObservedRunning_ms": 6.66,
+      "cancelToObservedCancelled_ms": 44.43
+    },
+    {
+      "startToObservedRunning_ms": 6.4,
+      "cancelToObservedCancelled_ms": 46.73
+    },
+    {
+      "startToObservedRunning_ms": 4.04,
+      "cancelToObservedCancelled_ms": 37.5
+    },
+    {
+      "startToObservedRunning_ms": 4.24,
+      "cancelToObservedCancelled_ms": 37.66
+    },
+    {
+      "startToObservedRunning_ms": 4.78,
+      "cancelToObservedCancelled_ms": 37.21
+    }
+  ],
+  "limits": {
+    "commit250ms": true,
+    "twoHop400ms": false,
+    "exact300ms": true,
+    "feedback1000ms": true
+  }
+}

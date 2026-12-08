@@ -1,0 +1,80 @@
+{
+  "crashDrill": {
+    "before": {
+      "terminated": "whole running authenticated Uvicorn process tree",
+      "pause": "after staged bytes and SQL changes, before transaction COMMIT",
+      "priorHeadChangedAfterReopen": false,
+      "replayedExactlyOnce": true,
+      "assetHash": "b1d55c4de0a376abff67d10009eeb4ee687864b24110a0a1e99d680abe3ff626"
+    },
+    "after": {
+      "terminated": "whole running authenticated Uvicorn process tree",
+      "pause": "after SQLite COMMIT, before HTTP acknowledgment",
+      "priorHeadChangedAfterReopen": true,
+      "replayedExactlyOnce": true,
+      "assetHash": "5437d58646a4ee6b9cda94edc80026840f0bcfff54e9b9b907ea09947256dd23"
+    }
+  },
+  "importCrash": {
+    "terminatedInsideRestoreTransaction": true,
+    "partialDestinationPublished": false,
+    "retryRemovedAbandonedStaging": true,
+    "restoredHeadMatchedOriginal": true
+  },
+  "browser": {
+    "runs": [
+      {
+        "start": 1,
+        "oneTimeLinkAvailable_ms": 276.37,
+        "visibleNotebookAndFocusedEditablePassage_ms": 1762.57
+      },
+      {
+        "start": 2,
+        "oneTimeLinkAvailable_ms": 264.47,
+        "visibleNotebookAndFocusedEditablePassage_ms": 1671.71
+      },
+      {
+        "start": 3,
+        "oneTimeLinkAvailable_ms": 268.37,
+        "visibleNotebookAndFocusedEditablePassage_ms": 1710.29
+      },
+      {
+        "start": 4,
+        "oneTimeLinkAvailable_ms": 275.14,
+        "visibleNotebookAndFocusedEditablePassage_ms": 1811.35
+      },
+      {
+        "start": 5,
+        "oneTimeLinkAvailable_ms": 284.14,
+        "visibleNotebookAndFocusedEditablePassage_ms": 1807.4
+      }
+    ],
+    "chromium": "148.0.7778.96",
+    "worstToUsable_ms": 1811.35,
+    "method": "Five distinct CLI service processes and five fresh headless Chromium processes/contexts on a warm OS cache. Timer starts before spawning the CLI and ends after an editable notebook field receives real browser focus and two animation frames.",
+    "archiveJobCancellation": {
+      "phaseObserved": "assets",
+      "bytesAtCancel": 6291456,
+      "totalBytes": 2147483648,
+      "finalStatus": "cancelled",
+      "downloadStatus": 409
+    },
+    "interruptedArchive": {
+      "serviceKilledAfterStagedBytes": true,
+      "worldHeadPreserved": true,
+      "preCrashJobAfterRestart": 404,
+      "privateTemporaryArchiveRemoved": true
+    }
+  },
+  "existingBrowser": {
+    "usable_ms": [
+      2395.75,
+      2200.98,
+      2340.39,
+      2188.35,
+      2211.0
+    ],
+    "maximum_ms": 2395.75,
+    "method": "Five fresh CLI processes, one already-running headless Chromium process, a new empty browser context for each launch, same visible/editable/focus/two-frame criterion."
+  }
+}

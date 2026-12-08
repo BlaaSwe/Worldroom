@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "operation": "embeddings",
+  "cases": [
+    {
+      "provider": "ollama",
+      "model": "all-minilm:22m",
+      "modelRevision": "1b226e2802dbb772b5fc32a58f103ca1804ef7501331012de126ab22f67475ef",
+      "operation": "embeddings",
+      "packetHash": "c79d86e4a8d065029b1a32785c87d70896962f1dd674dd0e36c5ac76e68be26d",
+      "inputRevision": "df839aae-3972-414b-8273-d5f73864de7b",
+      "providerCallsStarted": 1,
+      "state": "completed",
+      "jobStartResponseMs": 21.115,
+      "cancelToObservedTerminalMs": null,
+      "jobElapsedMs": 1235.919,
+      "stagedObservation": null,
+      "usage": {
+        "input": 39
+      },
+      "unknownUsage": false,
+      "remoteCancellation": null,
+      "eligiblePixelBytes": 0,
+      "responseLength": 0,
+      "syntheticVisualAnswer": null,
+      "error": null,
+      "verified": true
+    }
+  ],
+  "samePacket": true,
+  "worldUnchanged": true,
+  "fixture": "disposable Tern Reach",
+  "approvedMaximums": {
+    "paidInferenceCalls": 0,
+    "paidInputBytes": 0,
+    "paidOutputTokens": 0,
+    "paidImages": 0,
+    "paidInputImages": 0,
+    "paidInputRasterBytes": 0,
+    "paidEmbeddingInputs": 0
+  },
+  "timeUTC": "2026-12-07T20:57:06.309353+00:00",
+  "networkMode": "none",
+  "interfaces": [
+    "lo"
+  ],
+  "outsideConnectErrno": 101,
+  "runtime": "Ollama 0.40.21",
+  "transport": "Local streaming HTTP relayed through docker exec to isolated runtime."
+}

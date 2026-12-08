@@ -1,0 +1,54 @@
+{
+  "disclosure": {
+    "privateMetadataInGenericExport": true,
+    "embeddableRoundTripped": true,
+    "liveFrames": 0,
+    "loadedFontFamilies": [
+      "Assistant",
+      "Excalifont"
+    ],
+    "blockedExamples": [
+      {
+        "directive": "font-src",
+        "blocked": "host/@excalidraw/excalidraw@0.18.1/dist/prod/fonts/Cascadia/CascadiaCode-Regular.woff2"
+      },
+      {
+        "directive": "font-src",
+        "blocked": "host/@excalidraw/excalidraw@0.18.1/dist/prod/fonts/ComicShanns/ComicShanns-Regular-279a7b317d12eb88de06167bd672b4b4.woff2"
+      },
+      {
+        "directive": "font-src",
+        "blocked": "host/@excalidraw/excalidraw@0.18.1/dist/prod/fonts/ComicShanns/ComicShanns-Regular-fcb0fc02dcbee4c9846b3e2508668039.woff2"
+      }
+    ]
+  },
+  "browser": "148.0.7778.96",
+  "package": "@excalidraw/excalidraw@0.18.1",
+  "react": "18.3.1",
+  "localOnly": true,
+  "strokeUndoRedoID": true,
+  "importAndExport": {
+    "fileSurvived": true,
+    "customBindingSurvived": true,
+    "svgStatus": {
+      "ok": true,
+      "length": 34401
+    },
+    "externalLink": false
+  },
+  "pasteText": true,
+  "externalRequests": [],
+  "errors": [
+    "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self'\".\n\n    at new Function (<anonymous>)\n    at VA (local/chunk-FW42CB2Y.js:2:3077)\n    at rA (local/chunk-FW42CB2Y.js:5:30)\n    at local/chunk-FW42CB2Y.js:22:6122\n    at local/chunk-FW42CB2Y.js:22:30024\n    at new Promise (<anonymous>)\n    at DQ (local/chunk-FW42CB2Y.js:22:30000)\n    at wQ (local/chunk-FW42CB2Y.js:22:30200)\n    at sQ (local/chunk-FW42CB2Y.js:22:819633)\n    at self.onmessage (local/subset-worker.chunk-LUCGFK4C.js:1:297)"
+  ],
+  "httpErrors": [],
+  "csp": {
+    "font-src": 230,
+    "script-src": 1
+  },
+  "bundleBytes": 8585229,
+  "packagedFontBytes": 13107068,
+  "classification": "Isolated automated Chromium component integration probe, with the workroom response CSP and outgoing network blocked. Synthetic data only.",
+  "decision": "Use the native, revision-bound editor and owner Excalidraw v2 interchange. Revisit embedding when upstream exports can subset fonts under script-src self without eval and its assets can be constrained to local URLs.",
+  "productionGuard": "Generic scene serialization retains customData. Published world material must come from the server audience projector. Untrusted external embed elements are omitted from native editing and the original source bytes are retained privately."
+}

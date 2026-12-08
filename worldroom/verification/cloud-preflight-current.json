@@ -1,0 +1,14 @@
+{
+  "status": "unverified",
+  "requestedUnits": {
+    "paidInferenceCalls": 1,
+    "paidInputBytes": 16000,
+    "paidOutputTokens": 512,
+    "paidImages": 0,
+    "paidInputImages": 0,
+    "paidInputRasterBytes": 0,
+    "paidEmbeddingInputs": 0
+  },
+  "reason": "explicit aggregate approval of all requested paid units required; an absolute currency cap cannot be guaranteed by this runner",
+  "timeUTC": "2026-12-07T21:02:17.249105+00:00"
+}

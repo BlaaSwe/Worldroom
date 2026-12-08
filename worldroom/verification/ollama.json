@@ -1,0 +1,24 @@
+{
+  "state": "awaiting_review",
+  "model": "smollm2:135m",
+  "declared": {
+    "text": "supported",
+    "structured": "unknown",
+    "tools": "unadvertised",
+    "vision": "unadvertised",
+    "embeddings": "unadvertised",
+    "imageGeneration": "unadvertised"
+  },
+  "usage": {
+    "input": 728,
+    "output": 48
+  },
+  "textLength": 182,
+  "stages": [
+    "queued",
+    "sending context",
+    "receiving output",
+    "results ready"
+  ],
+  "error": null
+}

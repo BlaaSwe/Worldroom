@@ -1,0 +1,59 @@
+{
+  "fixture": "Tern Reach synthetic storage expansion/v1",
+  "level": "M1",
+  "seed": 73191,
+  "counts": {
+    "entities": 2000,
+    "claims": 10000,
+    "blocks": 5000,
+    "commitsBeforeLoad": 1000,
+    "branches": 4,
+    "assetMiB": 250
+  },
+  "python": "3.14.10 (tags/v3.14.10:b703b2c, Oct 25 2026, 17:36:52) [MSC v.1944 64 bit (AMD64)]",
+  "sqlite": "3.54.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "logicalCpus": 16,
+  "measured": "Local storage calls in warm OS cache, no browser or inference",
+  "sqliteSourceId": "2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76",
+  "bulkLoad_ms": 3076.69,
+  "warmStoreOpen": {
+    "n": 5,
+    "median_ms": 2.7,
+    "p95_ms": 3.88,
+    "max_ms": 3.88
+  },
+  "exactLookup": {
+    "n": 100,
+    "median_ms": 1.94,
+    "p95_ms": 2.62,
+    "max_ms": 3.19
+  },
+  "coldIndex_ms": 2.66,
+  "warmFts": {
+    "n": 100,
+    "median_ms": 2.49,
+    "p95_ms": 3.27,
+    "max_ms": 3.57
+  },
+  "singleBlockCommit": {
+    "n": 100,
+    "median_ms": 13.54,
+    "p95_ms": 18.46,
+    "max_ms": 281.05
+  },
+  "diff500": {
+    "n": 5,
+    "median_ms": 79.49,
+    "p95_ms": 88.16,
+    "max_ms": 88.16
+  },
+  "physicalBackup_ms": 1313.45,
+  "verifiedPhysicalBackup": true,
+  "limitations": [
+    "Measured direct storage entry points on this host.",
+    "Each snapshot uses 128 first-parent commits.",
+    "Historical revisions precede the bulk import.",
+    "No portable multi-GB archive, browser rendering, remote inference, or power-loss claim follows from these timings."
+  ]
+}

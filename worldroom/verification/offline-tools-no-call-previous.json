@@ -1,0 +1,55 @@
+{
+  "status": "failed",
+  "operation": "tools",
+  "cases": [
+    {
+      "provider": "ollama",
+      "model": "qwen2.5:1.5b",
+      "modelRevision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "operation": "tools",
+      "packetHash": "e623d74a054076c91a5838f8feed1bf1230d369316cad8253afca3ca524eb3d2",
+      "inputRevision": "1fd4af8a-519f-41a0-ab89-969e8303c285",
+      "providerCallsStarted": 1,
+      "state": "awaiting_review",
+      "jobStartResponseMs": 18.058,
+      "cancelToObservedTerminalMs": null,
+      "jobElapsedMs": 5747.539,
+      "stagedObservation": null,
+      "usage": {
+        "calls": [
+          {
+            "input": 577,
+            "output": 80
+          }
+        ]
+      },
+      "unknownUsage": false,
+      "remoteCancellation": null,
+      "eligiblePixelBytes": 0,
+      "responseLength": 267,
+      "syntheticVisualAnswer": null,
+      "error": null,
+      "verified": false
+    }
+  ],
+  "samePacket": true,
+  "worldUnchanged": true,
+  "fixture": "disposable Tern Reach",
+  "approvedMaximums": {
+    "paidInferenceCalls": 0,
+    "paidInputBytes": 0,
+    "paidOutputTokens": 0,
+    "paidImages": 0,
+    "paidInputImages": 0,
+    "paidInputRasterBytes": 0,
+    "paidEmbeddingInputs": 0
+  },
+  "timeUTC": "2026-12-07T20:57:00.472913+00:00",
+  "networkMode": "none",
+  "interfaces": [
+    "lo"
+  ],
+  "outsideConnectErrno": 101,
+  "runtime": "Ollama 0.40.21",
+  "transport": "Local streaming HTTP relayed through docker exec to isolated runtime."
+}

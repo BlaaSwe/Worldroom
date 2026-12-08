@@ -1,0 +1,763 @@
+{
+  "queries": 30,
+  "matched": 30,
+  "exactIdChecks": 29,
+  "citationChecks": 2,
+  "scopeClean": true,
+  "passed": true,
+  "results": [
+    {
+      "task": "Are there spaceships?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "F1"
+      ],
+      "returned": [
+        "F1",
+        "O2",
+        "Map",
+        "O1",
+        "I1",
+        "T2",
+        "Quay-label",
+        "Quay",
+        "EastLoft-label",
+        "LowerHall-label"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "What did the author actually say about steam power?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "T3"
+      ],
+      "returned": [
+        "I1",
+        "Q2",
+        "Q-cause",
+        "Antennae",
+        "BC",
+        "Silence",
+        "T3",
+        "Art",
+        "Choir",
+        "F1"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "Which option establishes that spaceships exist?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "O2",
+        "F1"
+      ],
+      "returned": [
+        "F1",
+        "O2",
+        "O1",
+        "Q2",
+        "I1",
+        "T2",
+        "Reach",
+        "Q1",
+        "T3",
+        "Antennae"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "What remains undecided about the analogy?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "Q2"
+      ],
+      "returned": [
+        "Q2",
+        "I1",
+        "Q-cause",
+        "Antennae",
+        "BC",
+        "Silence",
+        "T3",
+        "Art",
+        "Choir",
+        "F1"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "Where does the Night School meet now?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "Venue"
+      ],
+      "returned": [
+        "Venue",
+        "NightSchool",
+        "Q2",
+        "Antennae",
+        "BC",
+        "Silence",
+        "I1",
+        "Art",
+        "EastLoft",
+        "Choir"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "Who operates the renewal licenses?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "License"
+      ],
+      "returned": [
+        "License",
+        "Renewal",
+        "Antennae",
+        "BC",
+        "BG",
+        "Silence",
+        "Art",
+        "Choir",
+        "Rule",
+        "Guild"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "What is Cairn Quay?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "Quay"
+      ],
+      "returned": [
+        "Quay-label",
+        "Quay",
+        "Map",
+        "Q1",
+        "ServiceView",
+        "LowerHall",
+        "S-coil",
+        "EastLoft",
+        "T2",
+        "EastLoft-label"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "Which event is the Long Silence?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "Silence"
+      ],
+      "returned": [
+        "Silence",
+        "Q-cause",
+        "BC",
+        "BG",
+        "Antennae",
+        "Art",
+        "Choir",
+        "LastDimming",
+        "Guild",
+        "DimmingCalendar"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "What did the Orrery Guild say about the signal?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "BG"
+      ],
+      "returned": [
+        "BG",
+        "Guild",
+        "Q-cause",
+        "Q2",
+        "BC",
+        "Silence",
+        "License",
+        "I1",
+        "Choir",
+        "Antennae"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "What is the Ferry Choir's account of the signal?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "BC"
+      ],
+      "returned": [
+        "BC",
+        "Choir",
+        "BG",
+        "Q-cause",
+        "Q2",
+        "Silence",
+        "I1",
+        "Guild",
+        "Antennae",
+        "Continuity"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "Is the cause of the Long Silence decided?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "Q-cause"
+      ],
+      "returned": [
+        "Q-cause",
+        "Silence",
+        "BC",
+        "BG",
+        "Antennae",
+        "Art",
+        "Choir",
+        "LastDimming",
+        "Guild",
+        "DimmingCalendar"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "What is known about the reserve coil?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "S-coil"
+      ],
+      "returned": [
+        "S-coil",
+        "Q-cause",
+        "Q2",
+        "BC",
+        "Antennae",
+        "Silence",
+        "I1",
+        "Art",
+        "Choir",
+        "Quay"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "What are liftglass renewals for?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "Renewal"
+      ],
+      "returned": [
+        "Q1",
+        "Renewal",
+        "Q-cause",
+        "Q2",
+        "Map",
+        "O1",
+        "License",
+        "I1",
+        "T2",
+        "Quay-label"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "Which rule governs an operating circle?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "Rule"
+      ],
+      "returned": [
+        "Rule",
+        "ServiceView",
+        "Renewal",
+        "License",
+        "T3",
+        "I1",
+        "Antennae",
+        "T2",
+        "Quay-label",
+        "Quay"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "Where is East Loft?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "EastLoft"
+      ],
+      "returned": [
+        "EastLoft",
+        "EastLoft-label",
+        "Venue",
+        "Quay",
+        "Map",
+        "NightSchool",
+        "T3",
+        "I1",
+        "Antennae",
+        "T2"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "Where is Lower Hall?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "LowerHall"
+      ],
+      "returned": [
+        "LowerHall",
+        "LowerHall-label",
+        "Quay",
+        "N4",
+        "Quay-label",
+        "Map",
+        "EastLoft",
+        "Venue",
+        "S-coil",
+        "T3"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "Which source describes the old school venue?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "N4"
+      ],
+      "returned": [
+        "Venue",
+        "N4",
+        "Antennae",
+        "BC",
+        "BG",
+        "Silence",
+        "NightSchool",
+        "Art",
+        "EastLoft",
+        "Choir"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "Find the plan of Cairn Quay.",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "Map"
+      ],
+      "returned": [
+        "Map",
+        "Quay-label",
+        "Quay",
+        "S-coil",
+        "Antennae",
+        "LowerHall",
+        "EastLoft",
+        "Art",
+        "Venue",
+        "EastLoft-label"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "Find the original quayside courier collection.",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "S0"
+      ],
+      "returned": [
+        "S0",
+        "S1",
+        "Antennae",
+        "Art",
+        "CourierPlate",
+        "E1",
+        "T-ridge",
+        "BC",
+        "BG",
+        "Silence"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "What does the translated courier passage say?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "S1"
+      ],
+      "returned": [
+        "S1",
+        "E1",
+        "S0",
+        "Q2",
+        "Q-cause",
+        "Silence",
+        "T-ridge",
+        "I1",
+        "BC",
+        "BG"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "Which trait was extracted from the courier passage?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "E1"
+      ],
+      "returned": [
+        "E1",
+        "S1",
+        "S0",
+        "BG",
+        "Antennae",
+        "Art",
+        "Silence",
+        "T-ridge",
+        "Guild",
+        "CourierPlate"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "What was decided about ridged ears?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "D-ridges"
+      ],
+      "returned": [
+        "T-ridge",
+        "D-ridges",
+        "Q-cause",
+        "Q1",
+        "Q2",
+        "Art",
+        "E1",
+        "I1",
+        "T2",
+        "CourierPlate"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "What is the courier's accepted ear design?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "T-ridge"
+      ],
+      "returned": [
+        "T-ridge",
+        "Art",
+        "Q-cause",
+        "Q2",
+        "S1",
+        "E1",
+        "S0",
+        "I1",
+        "Antennae",
+        "CourierPlate"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "Which courier sketch contains antennae?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "Art"
+      ],
+      "returned": [
+        "Antennae",
+        "Art",
+        "S1",
+        "S0",
+        "CourierPlate",
+        "E1",
+        "T-ridge",
+        "T3",
+        "I1",
+        "T2"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "Are the antennae an adopted trait?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "Antennae"
+      ],
+      "returned": [
+        "BC",
+        "BG",
+        "Silence",
+        "Antennae",
+        "E1",
+        "Q-cause",
+        "Art",
+        "S1",
+        "Choir",
+        "LastDimming"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "Which institution teaches practical education?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "NightSchool"
+      ],
+      "returned": [
+        "NightSchool",
+        "Rule",
+        "Guild",
+        "Renewal",
+        "License",
+        "Venue",
+        "BG",
+        "T3",
+        "I1",
+        "Antennae"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "What is the last dimming?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "LastDimming"
+      ],
+      "returned": [
+        "LastDimming",
+        "Q-cause",
+        "Silence",
+        "Q2",
+        "Antennae",
+        "DimmingCalendar",
+        "BC",
+        "BG",
+        "I1",
+        "Art"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "What is the world's calendar of dimmings?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "DimmingCalendar"
+      ],
+      "returned": [
+        "Q-cause",
+        "Q2",
+        "Antennae",
+        "DimmingCalendar",
+        "BC",
+        "Silence",
+        "I1",
+        "Art",
+        "Choir",
+        "BG"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "Which service listings show renewal circles?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "ServiceView"
+      ],
+      "returned": [
+        "Renewal",
+        "License",
+        "Rule",
+        "ServiceView",
+        "Guild",
+        "T3",
+        "I1",
+        "Antennae",
+        "T2",
+        "Quay-label"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    },
+    {
+      "task": "What are the two accounts of the signal?",
+      "branch": "main",
+      "revision": "38e60578-38a6-49b9-ae22-6c60cc3f9373",
+      "view": "author",
+      "reveal": 1,
+      "expected": [
+        "BG",
+        "BC"
+      ],
+      "returned": [
+        "Q-cause",
+        "BG",
+        "Silence",
+        "Q2",
+        "Antennae",
+        "BC",
+        "LastDimming",
+        "I1",
+        "Art",
+        "Guild"
+      ],
+      "forbiddenReturned": [],
+      "outsideScope": false,
+      "matched": true
+    }
+  ],
+  "classification": "Engineering regression using repository-authored synthetic queries. No independent participant supplied observations or retrieval labels."
+}

@@ -1,0 +1,14 @@
+{
+  "physicalCoresOnHost": 8,
+  "physicalCoreMasksUsed": [
+    3,
+    12,
+    48,
+    192
+  ],
+  "verifiedProcessAffinity": 255,
+  "allowedLogicalCpus": 8,
+  "aggregateCommitLimitBytes": 16000000000,
+  "peakJobCommitBytes": 700702720,
+  "caveat": "Windows job limits application CPU affinity and aggregate committed memory. Host OS cache, storage and other users still use the full physical machine."
+}

@@ -1,0 +1,66 @@
+{
+  "networkMode": "none",
+  "containerInterfaces": [
+    "lo"
+  ],
+  "externalConnectErrno": 101,
+  "runtime": "Ollama 0.40.21",
+  "transport": "Local HTTP relayed through docker exec to isolated container loopback. Model/API response unmodified.",
+  "cachedModelName": "smollm2:135m",
+  "cachedModelDigest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+  "temperature": "runtime default",
+  "result": {
+    "fixture": "Tern Reach x1",
+    "branch": "Open Kiln",
+    "inputRevision": "f4aac55e-3c04-41ce-9667-f692a464ae41",
+    "state": "awaiting_review",
+    "model": "smollm2:135m",
+    "usage": {
+      "input": 1124,
+      "output": 235
+    },
+    "evidence": [
+      {
+        "id": "da26290b-a38e-5834-8ff8-4622206b7ae5",
+        "title": "Renewal licenses",
+        "version": "bfb745e4-3da8-4f60-beac-1523e73799f2"
+      },
+      {
+        "id": "fb50a5a8-f3a3-5a03-a5c4-11d4d0c81e3d",
+        "title": "School renewal circle",
+        "version": "6c2497b7-42f1-4811-a6ab-08053f5604ff"
+      },
+      {
+        "id": "77a5a8e9-9ad6-5d7f-810e-7f22f7486dbe",
+        "title": "Orrery Guild",
+        "version": "dd8b16e5-6681-4154-8352-515681d49f0b"
+      }
+    ],
+    "finding": {
+      "hypothesis": "No",
+      "uncertainty": "No",
+      "evidence": [
+        "fb50a5a8-f3a3-5a03-a5c4-11d4d0c81e3d",
+        "da26290b-a38e-5834-8ff8-4622206b7ae5"
+      ],
+      "assumptions": [
+        "109777515-1201-5082-9080-034679750551",
+        "5171eabe-49c2-5a39-8491-f66d1c80a24e"
+      ],
+      "unchecked": [
+        "146178530-1078-5c80-9080-034781f84804"
+      ],
+      "evidenceVersions": {
+        "fb50a5a8-f3a3-5a03-a5c4-11d4d0c81e3d": "6c2497b7-42f1-4811-a6ab-08053f5604ff",
+        "da26290b-a38e-5834-8ff8-4622206b7ae5": "bfb745e4-3da8-4f60-beac-1523e73799f2"
+      },
+      "support": "cited for human review"
+    },
+    "validation": null,
+    "error": null,
+    "proposal": "f5d1513d-7b82-57d4-8a96-85bf0e991745",
+    "proposedKind": "Finding",
+    "mode": "hypothesis",
+    "worldUnchanged": true
+  }
+}

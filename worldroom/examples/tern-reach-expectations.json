@@ -1,0 +1,25 @@
+{
+  "fixture": "Tern Reach",
+  "encoding": "utf-8",
+  "originals": {
+    "Q1": "What is settled?",
+    "O1": "Ships are a rumour",
+    "O2": "Spaceships exist",
+    "T2": "2.",
+    "T3": "more like the start of steam power.",
+    "S0": "A fictional collected account of the courier.",
+    "S1": "The courier heard the bell through its bell-shaped ears."
+  },
+  "r1": {"present":["Q1","O1","O2","T2"],"absent":["F1","I1"]},
+  "r1a": {"present":["F1","D1"],"absent":["I1","Q2"]},
+  "r2": {"present":["T3","I1","Q2","F1"],"absent":["P-cap"]},
+  "r3": {"present":["F1","I1","Q2"],"absent":["P-cap"]},
+  "r4": {"venue":"LowerHall","present":["BG","BC","S-coil","Q-cause","E1","T-ridge","Antennae","Art","Map"],"absent":["Sign","Circle"]},
+  "x1": {"branch":"Open Kiln","venue":"LowerHall","present":["Circle","Sign","Dissolve"],"absent":[]},
+  "r5": {"venue":"EastLoft","present":["Antennae","Map"],"absent":["Circle","Sign","Dissolve"]},
+  "r6": {"venue":"EastLoft","present":["Circle","Map","Q-cause"],"absent":["Sign","Dissolve"]},
+  "player": {
+    "1": {"present":["F1","BG","Map","CourierPlate"],"absent":["I1","BC","S-coil","Q-cause","P-cap","Art","T-ridge","Antennae"]},
+    "2": {"present":["F1","BG","BC","Map","CourierPlate"],"absent":["I1","S-coil","Q-cause","Art","Antennae"]}
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "runtime": "codex-cli 0.174.0-alpha.17",
+  "exit": 0,
+  "tools": [
+    {
+      "server": "worldroom",
+      "tool": "context_build",
+      "status": "in_progress"
+    },
+    {
+      "server": "worldroom",
+      "tool": "context_build",
+      "status": "completed"
+    },
+    {
+      "server": "worldroom",
+      "tool": "changes_propose",
+      "status": "in_progress"
+    },
+    {
+      "server": "worldroom",
+      "tool": "changes_propose",
+      "status": "completed"
+    }
+  ],
+  "diagnostics": [],
+  "proposal": "00c205f3-4e41-548f-ad30-dabf1bc6a605",
+  "reviewReceipt": "8cfe5939-ac7e-4d6f-9c96-12bec53c6d45",
+  "items": 3,
+  "reviewedReopened": true,
+  "semantics": {
+    "F1": {
+      "kind": "Claim",
+      "editorial": "accepted",
+      "mode": "world",
+      "text": null
+    },
+    "I1": {
+      "kind": "Intent",
+      "editorial": "accepted",
+      "mode": null,
+      "text": "more like the start of steam power."
+    },
+    "Q2": {
+      "kind": "Question",
+      "editorial": "accepted",
+      "mode": null,
+      "text": "Does the analogy apply to who can access spaceships, how reliable they are, what infrastructure they require, or how quickly their use spreads?"
+    }
+  },
+  "heldOut": true,
+  "sourceText": "2.",
+  "option": [
+    "Q1",
+    "O2"
+  ],
+  "negotiated": [
+    "2026-07-28"
+  ]
+}

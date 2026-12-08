@@ -1,0 +1,18 @@
+{
+  "fixture": "Tern Reach synthetic storage expansion/v1",
+  "branches": 20,
+  "head": "c596f86a-9b7d-44c4-85eb-799ad25d00ba",
+  "diff500": {
+    "n": 100,
+    "median_ms": 331.58,
+    "p95_ms": 443.24,
+    "max_ms": 825.78
+  },
+  "portableExport_ms": 14461.94,
+  "compressedBytes": 2165592831,
+  "portableImport_ms": 72121.14,
+  "logicalDigestVerified": "9837e71ea34004c7115c73e5c876baa7b5180ef158993a5b5be6c4f1da5ba177",
+  "verifiedBlobCount": 256,
+  "verifiedBlobBytes": 2147483648,
+  "coverage": "Underlying revisions, deltas, all version payloads, heads, receipts, operational records and every restored blob. Search cache is rebuildable."
+}

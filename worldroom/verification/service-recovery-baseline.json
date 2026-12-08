@@ -1,0 +1,57 @@
+{
+  "crashDrill": {
+    "before": {
+      "terminated": "whole running authenticated Uvicorn process tree",
+      "pause": "after staged bytes and SQL changes, before transaction COMMIT",
+      "priorHeadChangedAfterReopen": false,
+      "replayedExactlyOnce": true,
+      "assetHash": "b1d55c4de0a376abff67d10009eeb4ee687864b24110a0a1e99d680abe3ff626"
+    },
+    "after": {
+      "terminated": "whole running authenticated Uvicorn process tree",
+      "pause": "after SQLite COMMIT, before HTTP acknowledgment",
+      "priorHeadChangedAfterReopen": true,
+      "replayedExactlyOnce": true,
+      "assetHash": "5437d58646a4ee6b9cda94edc80026840f0bcfff54e9b9b907ea09947256dd23"
+    }
+  },
+  "browser": {
+    "runs": [
+      {
+        "start": 1,
+        "launcherReady_ms": 1847.59,
+        "visibleNotebookAndFocusedEditablePassage_ms": 3509.7
+      },
+      {
+        "start": 2,
+        "launcherReady_ms": 2224.56,
+        "visibleNotebookAndFocusedEditablePassage_ms": 3134.11
+      },
+      {
+        "start": 3,
+        "launcherReady_ms": 1928.41,
+        "visibleNotebookAndFocusedEditablePassage_ms": 2791.75
+      },
+      {
+        "start": 4,
+        "launcherReady_ms": 1929.86,
+        "visibleNotebookAndFocusedEditablePassage_ms": 2761.52
+      },
+      {
+        "start": 5,
+        "launcherReady_ms": 2575.01,
+        "visibleNotebookAndFocusedEditablePassage_ms": 3463.39
+      }
+    ],
+    "chromium": "148.0.7778.96",
+    "worstToUsable_ms": 3509.7,
+    "method": "Five distinct CLI service processes and five fresh headless Chromium processes/contexts on a warm OS cache. Timer starts before spawning the CLI and ends after an editable notebook field receives real browser focus and two animation frames.",
+    "archiveJobCancellation": {
+      "phaseObserved": "assets",
+      "bytesAtCancel": 17825792,
+      "totalBytes": 2147483648,
+      "finalStatus": "cancelled",
+      "downloadStatus": 409
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "transport": "Uvicorn on loopback, real one-time launch exchange and session cookie, JSON decoded; warm OS cache; no browser rendering",
+  "firstIndexPage_ms": 11778.19,
+  "head": "c596f86a-9b7d-44c4-85eb-799ad25d00ba",
+  "indexPage": {
+    "n": 100,
+    "median_ms": 58.71,
+    "p95_ms": 68.21,
+    "max_ms": 76.89
+  },
+  "twoHop100": {
+    "n": 100,
+    "median_ms": 8.2,
+    "p95_ms": 9.04,
+    "max_ms": 20.1
+  },
+  "aliasSearch": {
+    "n": 100,
+    "median_ms": 9.18,
+    "p95_ms": 10.23,
+    "max_ms": 17.58
+  },
+  "historyPage": {
+    "n": 100,
+    "median_ms": 30.64,
+    "p95_ms": 40.54,
+    "max_ms": 119.83
+  }
+}

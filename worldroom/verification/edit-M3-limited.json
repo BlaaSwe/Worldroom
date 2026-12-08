@@ -1,0 +1,15 @@
+{
+  "singleBlockCommit": {
+    "n": 100,
+    "median_ms": 12.29,
+    "p95_ms": 14.76,
+    "max_ms": 106.04
+  },
+  "diff500": {
+    "n": 100,
+    "median_ms": 329.36,
+    "p95_ms": 616.06,
+    "max_ms": 974.78
+  },
+  "finalHead": "52cd96a2-dec5-4cf2-b9ba-839e41f30c66"
+}

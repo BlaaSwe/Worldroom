@@ -1,0 +1,105 @@
+{
+  "runtime": "codex-cli 0.174.0-alpha.17",
+  "state": "awaiting review",
+  "grant": {
+    "branch": "Open Kiln",
+    "actions": [
+      "context",
+      "propose"
+    ],
+    "maxCalls": 5,
+    "maxOperations": 1
+  },
+  "credentials": "native Codex subscription, no direct API key",
+  "usage": {
+    "input_tokens": 116105,
+    "cached_input_tokens": 65408,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1102,
+    "reasoning_output_tokens": 0
+  },
+  "inputRevision": "848c464d-0b1f-4d4f-8477-65df5a0051cd",
+  "worldUnchanged": true,
+  "allowedEvidence": {
+    "Circle": {
+      "title": "School renewal circle",
+      "id": "0a64ed56-de04-55c2-b1ac-cae03aa9ff16",
+      "version": "4259311b-9b92-4b9b-bcdd-e1b3bed5a5d9"
+    },
+    "Guild": {
+      "title": "Orrery Guild",
+      "id": "1f835bc2-a9a5-57b2-adde-241efbe9e61b",
+      "version": "2a8d24c6-b0e6-431a-b706-cddda066b479"
+    },
+    "License": {
+      "title": "Renewal licenses",
+      "id": "cd28f867-cb7e-5832-8614-9609bf17b409",
+      "version": "93e79880-f201-4239-9fb8-29c71336d26b"
+    }
+  },
+  "record": {
+    "assumptions": [
+      "A shift in service use would reduce Guild leverage only where that leverage depends on users relying on the Guild for renewal.",
+      "A shift in technical influence would require the school to train practitioners who can do renewal work independently."
+    ],
+    "editorial": "proposed",
+    "id": "finding-e18-codex",
+    "kind": "Finding",
+    "mode": "hypothesis",
+    "refs": [
+      "cd28f867-cb7e-5832-8614-9609bf17b409",
+      "0a64ed56-de04-55c2-b1ac-cae03aa9ff16",
+      "1f835bc2-a9a5-57b2-adde-241efbe9e61b",
+      "dccb0c0d-5dae-57be-9dff-56f2fb86c66d",
+      "d843f235-bbfb-5411-aca5-d65d1efc53ed",
+      "0247a11b-3c70-57d2-a00a-1bbf4a2381ac",
+      "7e36eb8e-1c1a-57a6-b59d-0275340e5ed5"
+    ],
+    "text": "The renewal license register authorizes both the Orrery Guild and the Night School. Operating a circle requires a licensed institution, and the Night School is the named operator of the circle serving Cairn Quay. This gives Quay users a licensed alternative for renewing the liftglass in their equipment. If users move renewal work they previously brought to the Guild, the Guild could lose leverage over access to renewal and have fewer opportunities to shape local practice. If the school trains people through the circle, some technical expertise and local trust could also shift toward the school. The Guild retains its license and chartered status. Its influence could hold if the circle mainly meets unmet demand or still depends on Guild supplies, specialists, or standards.",
+    "title": "The Night School could reduce the Orrery Guild\u2019s influence at Cairn Quay",
+    "uncertainty": "The scale and direction of any change depend on whether the school diverts existing Guild work, serves additional demand, or remains operationally dependent on the Guild.",
+    "unchecked": [
+      "The visible records do not establish the previous license terms or how much renewal work the Guild handled before the change.",
+      "The circle\u2019s capacity, reliability, prices, eligibility rules, and actual uptake are unknown.",
+      "Control of liftglass supplies, specialist labor, certification, and renewal standards is unverified.",
+      "The records do not show whether the circle teaches renewal or whether changes at Cairn Quay would affect the Guild elsewhere."
+    ],
+    "visibility": "author"
+  },
+  "evidenceVersions": {
+    "cd28f867-cb7e-5832-8614-9609bf17b409": "93e79880-f201-4239-9fb8-29c71336d26b",
+    "0a64ed56-de04-55c2-b1ac-cae03aa9ff16": "4259311b-9b92-4b9b-bcdd-e1b3bed5a5d9",
+    "1f835bc2-a9a5-57b2-adde-241efbe9e61b": "2a8d24c6-b0e6-431a-b706-cddda066b479",
+    "dccb0c0d-5dae-57be-9dff-56f2fb86c66d": "94bb2f2e-39f2-4cb6-8dcf-0b10eb61e907",
+    "d843f235-bbfb-5411-aca5-d65d1efc53ed": "cde94f5b-727e-40e6-9c51-86f219e2b76a",
+    "0247a11b-3c70-57d2-a00a-1bbf4a2381ac": "6e975694-2a8f-41f4-b314-3d9cb14ab3b7",
+    "7e36eb8e-1c1a-57a6-b59d-0275340e5ed5": "669fcadd-248d-4f1c-a0e9-ba3702404287"
+  },
+  "proposal": "05fd3302-69ce-588e-8394-539523a8d1d4",
+  "toolTrace": [
+    {
+      "tool": "context_build",
+      "status": "in_progress"
+    },
+    {
+      "tool": "context_build",
+      "status": "failed"
+    },
+    {
+      "tool": "context_build",
+      "status": "in_progress"
+    },
+    {
+      "tool": "context_build",
+      "status": "completed"
+    },
+    {
+      "tool": "changes_propose",
+      "status": "in_progress"
+    },
+    {
+      "tool": "changes_propose",
+      "status": "completed"
+    }
+  ]
+}

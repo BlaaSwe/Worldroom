@@ -1,0 +1,6 @@
+{
+  "client": "2.1.337 (Claude Code)",
+  "transport": "stdio",
+  "connected": true,
+  "modelCall": "not attempted; isolated profile without Claude credentials"
+}

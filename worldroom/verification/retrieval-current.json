@@ -1,0 +1,580 @@
+{
+  "fixture": "Tern Reach r5",
+  "scope": "developer-labelled synthetic fixture queries; no human participant study",
+  "queries": 30,
+  "passed": 30,
+  "results": [
+    {
+      "task": "Are there spaceships?",
+      "expected": [
+        "F1"
+      ],
+      "top10": [
+        "F1",
+        "O2",
+        "Map",
+        "O1",
+        "I1",
+        "T2",
+        "Quay-label",
+        "Quay",
+        "EastLoft-label",
+        "LowerHall-label"
+      ],
+      "pass": true
+    },
+    {
+      "task": "What did the author actually say about steam power?",
+      "expected": [
+        "T3"
+      ],
+      "top10": [
+        "I1",
+        "Q2",
+        "Q-cause",
+        "Antennae",
+        "BC",
+        "Silence",
+        "T3",
+        "Art",
+        "Choir",
+        "F1"
+      ],
+      "pass": true
+    },
+    {
+      "task": "Which option establishes that spaceships exist?",
+      "expected": [
+        "O2",
+        "F1"
+      ],
+      "top10": [
+        "F1",
+        "O2",
+        "O1",
+        "Q2",
+        "I1",
+        "T2",
+        "Reach",
+        "Q1",
+        "T3",
+        "Antennae"
+      ],
+      "pass": true
+    },
+    {
+      "task": "What remains undecided about the analogy?",
+      "expected": [
+        "Q2"
+      ],
+      "top10": [
+        "Q2",
+        "I1",
+        "Q-cause",
+        "Antennae",
+        "BC",
+        "Silence",
+        "T3",
+        "Art",
+        "Choir",
+        "F1"
+      ],
+      "pass": true
+    },
+    {
+      "task": "Where does the Night School meet now?",
+      "expected": [
+        "Venue"
+      ],
+      "top10": [
+        "Venue",
+        "NightSchool",
+        "Q2",
+        "Antennae",
+        "BC",
+        "Silence",
+        "I1",
+        "Art",
+        "EastLoft",
+        "Choir"
+      ],
+      "pass": true
+    },
+    {
+      "task": "Who operates the renewal licenses?",
+      "expected": [
+        "License"
+      ],
+      "top10": [
+        "License",
+        "Renewal",
+        "Antennae",
+        "BC",
+        "BG",
+        "Silence",
+        "Art",
+        "Choir",
+        "Rule",
+        "Guild"
+      ],
+      "pass": true
+    },
+    {
+      "task": "What is Cairn Quay?",
+      "expected": [
+        "Quay"
+      ],
+      "top10": [
+        "Quay-label",
+        "Quay",
+        "Map",
+        "Q1",
+        "ServiceView",
+        "LowerHall",
+        "S-coil",
+        "EastLoft",
+        "T2",
+        "EastLoft-label"
+      ],
+      "pass": true
+    },
+    {
+      "task": "Which event is the Long Silence?",
+      "expected": [
+        "Silence"
+      ],
+      "top10": [
+        "Silence",
+        "Q-cause",
+        "BC",
+        "BG",
+        "Antennae",
+        "Art",
+        "Choir",
+        "LastDimming",
+        "Guild",
+        "DimmingCalendar"
+      ],
+      "pass": true
+    },
+    {
+      "task": "What did the Orrery Guild say about the signal?",
+      "expected": [
+        "BG"
+      ],
+      "top10": [
+        "BG",
+        "Guild",
+        "Q-cause",
+        "Q2",
+        "BC",
+        "Silence",
+        "License",
+        "I1",
+        "Choir",
+        "Antennae"
+      ],
+      "pass": true
+    },
+    {
+      "task": "What is the Ferry Choir's account of the signal?",
+      "expected": [
+        "BC"
+      ],
+      "top10": [
+        "BC",
+        "Choir",
+        "BG",
+        "Q-cause",
+        "Q2",
+        "Silence",
+        "I1",
+        "Guild",
+        "Antennae",
+        "Continuity"
+      ],
+      "pass": true
+    },
+    {
+      "task": "Is the cause of the Long Silence decided?",
+      "expected": [
+        "Q-cause"
+      ],
+      "top10": [
+        "Q-cause",
+        "Silence",
+        "BC",
+        "BG",
+        "Antennae",
+        "Art",
+        "Choir",
+        "LastDimming",
+        "Guild",
+        "DimmingCalendar"
+      ],
+      "pass": true
+    },
+    {
+      "task": "What is known about the reserve coil?",
+      "expected": [
+        "S-coil"
+      ],
+      "top10": [
+        "S-coil",
+        "Q-cause",
+        "Q2",
+        "BC",
+        "Antennae",
+        "Silence",
+        "I1",
+        "Art",
+        "Choir",
+        "Quay"
+      ],
+      "pass": true
+    },
+    {
+      "task": "What are liftglass renewals for?",
+      "expected": [
+        "Renewal"
+      ],
+      "top10": [
+        "Q1",
+        "Renewal",
+        "Q-cause",
+        "Q2",
+        "Map",
+        "O1",
+        "License",
+        "I1",
+        "T2",
+        "Quay-label"
+      ],
+      "pass": true
+    },
+    {
+      "task": "Which rule governs an operating circle?",
+      "expected": [
+        "Rule"
+      ],
+      "top10": [
+        "Rule",
+        "ServiceView",
+        "Renewal",
+        "License",
+        "T3",
+        "I1",
+        "Antennae",
+        "T2",
+        "Quay-label",
+        "Quay"
+      ],
+      "pass": true
+    },
+    {
+      "task": "Where is East Loft?",
+      "expected": [
+        "EastLoft"
+      ],
+      "top10": [
+        "EastLoft",
+        "EastLoft-label",
+        "Venue",
+        "Quay",
+        "Map",
+        "NightSchool",
+        "T3",
+        "I1",
+        "Antennae",
+        "T2"
+      ],
+      "pass": true
+    },
+    {
+      "task": "Where is Lower Hall?",
+      "expected": [
+        "LowerHall"
+      ],
+      "top10": [
+        "LowerHall",
+        "LowerHall-label",
+        "Quay",
+        "N4",
+        "Quay-label",
+        "Map",
+        "EastLoft",
+        "Venue",
+        "S-coil",
+        "T3"
+      ],
+      "pass": true
+    },
+    {
+      "task": "Which source describes the old school venue?",
+      "expected": [
+        "N4"
+      ],
+      "top10": [
+        "Venue",
+        "N4",
+        "Antennae",
+        "BC",
+        "BG",
+        "Silence",
+        "NightSchool",
+        "Art",
+        "EastLoft",
+        "Choir"
+      ],
+      "pass": true
+    },
+    {
+      "task": "Find the plan of Cairn Quay.",
+      "expected": [
+        "Map"
+      ],
+      "top10": [
+        "Map",
+        "Quay-label",
+        "Quay",
+        "S-coil",
+        "Antennae",
+        "LowerHall",
+        "EastLoft",
+        "Art",
+        "Venue",
+        "EastLoft-label"
+      ],
+      "pass": true
+    },
+    {
+      "task": "Find the original quayside courier collection.",
+      "expected": [
+        "S0"
+      ],
+      "top10": [
+        "S0",
+        "S1",
+        "Antennae",
+        "Art",
+        "CourierPlate",
+        "E1",
+        "T-ridge",
+        "BC",
+        "BG",
+        "Silence"
+      ],
+      "pass": true
+    },
+    {
+      "task": "What does the translated courier passage say?",
+      "expected": [
+        "S1"
+      ],
+      "top10": [
+        "S1",
+        "E1",
+        "S0",
+        "Q2",
+        "Q-cause",
+        "Silence",
+        "T-ridge",
+        "I1",
+        "BC",
+        "BG"
+      ],
+      "pass": true
+    },
+    {
+      "task": "Which trait was extracted from the courier passage?",
+      "expected": [
+        "E1"
+      ],
+      "top10": [
+        "E1",
+        "S1",
+        "S0",
+        "BG",
+        "Antennae",
+        "Art",
+        "Silence",
+        "T-ridge",
+        "Guild",
+        "CourierPlate"
+      ],
+      "pass": true
+    },
+    {
+      "task": "What was decided about ridged ears?",
+      "expected": [
+        "D-ridges"
+      ],
+      "top10": [
+        "T-ridge",
+        "D-ridges",
+        "Q-cause",
+        "Q1",
+        "Q2",
+        "Art",
+        "E1",
+        "I1",
+        "T2",
+        "CourierPlate"
+      ],
+      "pass": true
+    },
+    {
+      "task": "What is the courier's accepted ear design?",
+      "expected": [
+        "T-ridge"
+      ],
+      "top10": [
+        "T-ridge",
+        "Art",
+        "Q-cause",
+        "Q2",
+        "S1",
+        "E1",
+        "S0",
+        "I1",
+        "Antennae",
+        "CourierPlate"
+      ],
+      "pass": true
+    },
+    {
+      "task": "Which courier sketch contains antennae?",
+      "expected": [
+        "Art"
+      ],
+      "top10": [
+        "Antennae",
+        "Art",
+        "S1",
+        "S0",
+        "CourierPlate",
+        "E1",
+        "T-ridge",
+        "T3",
+        "I1",
+        "T2"
+      ],
+      "pass": true
+    },
+    {
+      "task": "Are the antennae an adopted trait?",
+      "expected": [
+        "Antennae"
+      ],
+      "top10": [
+        "BC",
+        "BG",
+        "Silence",
+        "Antennae",
+        "E1",
+        "Q-cause",
+        "Art",
+        "S1",
+        "Choir",
+        "LastDimming"
+      ],
+      "pass": true
+    },
+    {
+      "task": "Which institution teaches practical education?",
+      "expected": [
+        "NightSchool"
+      ],
+      "top10": [
+        "NightSchool",
+        "Rule",
+        "Guild",
+        "Renewal",
+        "License",
+        "Venue",
+        "BG",
+        "T3",
+        "I1",
+        "Antennae"
+      ],
+      "pass": true
+    },
+    {
+      "task": "What is the last dimming?",
+      "expected": [
+        "LastDimming"
+      ],
+      "top10": [
+        "LastDimming",
+        "Q-cause",
+        "Silence",
+        "Q2",
+        "Antennae",
+        "DimmingCalendar",
+        "BC",
+        "BG",
+        "I1",
+        "Art"
+      ],
+      "pass": true
+    },
+    {
+      "task": "What is the world's calendar of dimmings?",
+      "expected": [
+        "DimmingCalendar"
+      ],
+      "top10": [
+        "Q-cause",
+        "Q2",
+        "Antennae",
+        "DimmingCalendar",
+        "BC",
+        "Silence",
+        "I1",
+        "Art",
+        "Choir",
+        "BG"
+      ],
+      "pass": true
+    },
+    {
+      "task": "Which service listings show renewal circles?",
+      "expected": [
+        "ServiceView"
+      ],
+      "top10": [
+        "Renewal",
+        "License",
+        "Rule",
+        "ServiceView",
+        "Guild",
+        "T3",
+        "I1",
+        "Antennae",
+        "T2",
+        "Quay-label"
+      ],
+      "pass": true
+    },
+    {
+      "task": "What are the two accounts of the signal?",
+      "expected": [
+        "BG",
+        "BC"
+      ],
+      "top10": [
+        "Q-cause",
+        "BG",
+        "Silence",
+        "Q2",
+        "Antennae",
+        "BC",
+        "LastDimming",
+        "I1",
+        "Art",
+        "Guild"
+      ],
+      "pass": true
+    }
+  ]
+}

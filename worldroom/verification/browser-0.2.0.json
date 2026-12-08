@@ -1,0 +1,179 @@
+{
+  "testedAt": "2026-12-08T06:03:10.895342+00:00",
+  "engine": "Chromium",
+  "browserVersion": "148.0.7778.96",
+  "desktopViewport": {
+    "width": 1360,
+    "height": 900
+  },
+  "mobileViewport": {
+    "width": 390,
+    "height": 800
+  },
+  "entry": "one-time launcher, real loopback service and local SQLite project in a temporary directory",
+  "steps": [
+    {
+      "action": "Capture a draft, reload, recover it from a new editor session, and review a suggested interpretation",
+      "actual": "Exact source text survived recovery and its accepted interpretation linked back to that wording."
+    },
+    {
+      "action": "Inspect Reed's changed premise",
+      "actual": {
+        "before": "The school meets in Lower Hall.",
+        "after": "The Night School now meets in East Loft."
+      }
+    },
+    {
+      "action": "Move an exact quotation to two possible positions in a revised source, choose an occurrence and reopen",
+      "actual": {
+        "original": "The glass remembers its maker.",
+        "matchesAfterEdit": 2,
+        "reviewedRange": "Characters 56–86",
+        "selectedOccurrence": 2,
+        "afterReview": "current"
+      }
+    },
+    {
+      "action": "Tab through an atlas node and linked claim to its original source, then press Escape",
+      "actual": {
+        "route": [
+          "Tern Reach map node",
+          "Spaceships exist",
+          "Original source: Option 2",
+          "Escape",
+          "Tern Reach map node"
+        ],
+        "focusVisibleOnReturn": true,
+        "focusedFill": "oklch(0.932 0.04 52)",
+        "unfocusedFill": "oklch(0.995 0.004 87)"
+      }
+    },
+    {
+      "action": "Check both atlas layouts and draw a keyboard-authored rough boundary",
+      "actual": "No pair of visible node boxes overlapped in the fixture; the new boundary rendered as a polygon."
+    },
+    {
+      "action": "Preview adoption of B alone, then A+B",
+      "actual": "The dependency appeared before A+B was adopted. The resulting branch bundle downloaded."
+    },
+    {
+      "action": "Run two scenario parameter sets and reopen the saved results",
+      "actual": "Their side-by-side outputs were 6 and 12; one selected output entered review as a hypothesis."
+    },
+    {
+      "action": "Preview outgoing AI context, cancel, issue an agent grant and revoke it",
+      "actual": "The local destination was shown; the request remained unsent and the grant was marked revoked."
+    },
+    {
+      "action": "Prepare an archive, create a pinned campaign adaptation, edit its source and review the new pin",
+      "actual": "Archive downloaded, publication contained adapted wording, changed pin showed both versions; explicit approval brought it current."
+    },
+    {
+      "action": "Restore only the Guild record and publish a GM-only note",
+      "actual": "Restore added a revision and the note appeared in the GM export but was absent from the player export."
+    },
+    {
+      "action": "Publish a developer ZIP after reviewing a drawn image for redistribution",
+      "actual": "Asset absent with redistribution off; opted-in package included manifest.json, world.json, index.html, dossier.md and PNG files. Secret fixture marker absent."
+    },
+    {
+      "action": "Use mobile navigation then search across a catalog seeded with 1,050 records",
+      "actual": "No horizontal overflow; pagination, out-of-page result selection and neighbor navigation responded. Editing an off-page result preserved its off-page reference."
+    }
+  ],
+  "planWorkflowChecks": {
+    "predicate": {
+      "domainPreserved": "Quayside guild office",
+      "type": "quantity",
+      "unit": "registry-stones"
+    },
+    "migration": {
+      "uses": 2,
+      "scope": "Office count",
+      "reviewedValues": [
+        2,
+        1
+      ],
+      "mainPreserved": true
+    },
+    "identityMerge": {
+      "backlinkPreviewed": "Charter mentioning an office",
+      "retained": "Upper register"
+    },
+    "archiveRestoration": true,
+    "query": {
+      "mode": "testimony",
+      "holder": "Ferry Choir",
+      "excludedOtherFaction": true
+    },
+    "reveal": {
+      "serial": 1,
+      "campaign": 5,
+      "cutoff": 1,
+      "visibleOnlyInSerial": true
+    },
+    "diagram": {
+      "originalSHA256Matched": true,
+      "editableElements": 2,
+      "untrustedEmbedRequests": 0,
+      "embeddedImageReturned": true,
+      "hiddenLayerUndo": true,
+      "binding": "Upper register"
+    },
+    "resumption": {
+      "branchRestoredAfterReload": "Office count",
+      "sinceBookmark": "Save Shift handover",
+      "surfaceRestored": "Experiments"
+    },
+    "experimentGrant": {
+      "branch": "Office count",
+      "apply": true,
+      "revoked": true
+    },
+    "numericAnswer": {
+      "reply": "2.",
+      "option": "Spaceships exist",
+      "versionPinned": true
+    },
+    "visualDesign": {
+      "relevantPinChanged": true,
+      "explicitRebind": true,
+      "observedRegion": [
+        0.1,
+        0.2,
+        0.3,
+        0.4
+      ],
+      "editorial": "proposed"
+    },
+    "spatialEdit": {
+      "from": "East Loft",
+      "proposed": "Lower Hall",
+      "historical": "After the last dimming",
+      "pendingReview": true
+    },
+    "mergeBases": {
+      "choices": 2,
+      "selectedExplicitly": true,
+      "adopted": "Recent finding"
+    },
+    "projectWideScopeSearch": {
+      "view": "player",
+      "visibleOnlyOnTrack": "serial",
+      "outgoingProviderRequests": 0
+    }
+  },
+  "redesign": {
+    "localSampleArt": true,
+    "keyboardSearch": "East Loft",
+    "prefersWorldRecordOverMapLabel": true,
+    "inspectorFocusReturned": true,
+    "privateClaimExcludedInPlayerSearch": true
+  },
+  "classification": "Automated Chromium interaction. Independent creator study pending.",
+  "pageErrors": [],
+  "limits": [
+    "No paid-provider request or external client login in this browser test.",
+    "Keyboard and mobile checks cover the exercised routes."
+  ]
+}

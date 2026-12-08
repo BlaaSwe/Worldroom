@@ -1,0 +1,18 @@
+{
+  "candidate": "0.1.1",
+  "suite": "All repository pytest tests on real temporary project files",
+  "command": "python -m pytest -q tests -p no:cacheprovider --tb=short -r s",
+  "passed": 86,
+  "skipped": 2,
+  "subtestsPassed": 4,
+  "seconds": 42.48,
+  "skippedCases": [
+    "OpenAI live paid API",
+    "Anthropic live paid API"
+  ],
+  "ociSampleImageId": "sha256:06845e47d2373ad0c80f1fb2e2f7871c787ec9a388cd8db76048112cd859c317",
+  "typescript": "5.9.3 --noEmit, strict mode",
+  "browserModules": 16,
+  "runtime": "CPython 3.14.10 / SQLite 3.54.1 / Windows x64",
+  "wheelInstall": "Clean virtual environment with hash-locked dependencies. Installed 0.1.1 wheel launched, served the UI, loaded the example and passed /v1/health."
+}
