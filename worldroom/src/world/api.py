@@ -4,8 +4,10 @@ from __future__ import annotations
 
 from contextlib import closing
 from io import BytesIO
+from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import secrets
 import time
 import uuid
@@ -24,6 +26,10 @@ from .archives import ArchiveJobs
 from .extensions import Extensions, verify_descriptor
 from .domain import fail, refs
 from .fixture import load_demo
+from .lifecycle import (
+    launcher_proof, registered_worlds, rename_registered_world,
+    verify_browser_ticket, world_open_link,
+)
 from .storage import DomainError
 from .timeviews import overlap, timeline
 from . import ontology
@@ -325,7 +331,7 @@ class LocalBoundary:
         await self.app(scope, receive, secured)
 
 
-def create_app(store, origin, launch_token, ui=None):
+def create_app(store, origin, launch_token, ui=None, *, launcher_token=None):
     room = Workroom(store)
     commands = Commands(room)
     archives = ArchiveJobs(store)
@@ -337,6 +343,9 @@ def create_app(store, origin, launch_token, ui=None):
     app.state.workroom = room
     launch = [launch_token, time.monotonic() + 300]
     sessions = {}
+    redeemed = {}
+    # Cookie names need to differ because cookies are not scoped by TCP port.
+    cookie = "worldroom-session-" + sha256(origin.encode()).hexdigest()[:16]
 
     @app.exception_handler(DomainError)
     async def domain_error(request, error):
@@ -346,38 +355,81 @@ def create_app(store, origin, launch_token, ui=None):
         )
 
     def owner(request: Request):
-        sid = request.cookies.get("worldroom-session", "")
+        sid = request.cookies.get(cookie, "")
         entry = sessions.get(sid)
         if not entry or entry[1] < time.monotonic():
-            raise HTTPException(401, "Open Worldroom from the local launcher.")
+            raise HTTPException(401, "Use your Worldroom launcher to reopen this world. The server and your work stay running.")
         if request.method not in {"GET", "HEAD"} and not secrets.compare_digest(
             entry[0], request.headers.get("X-CSRF-Token", "")
         ):
             raise HTTPException(403, "Refresh the local session before making changes.")
         return "owner"
 
+    @app.get("/v1/launcher/identity")
+    def launcher_identity(nonce: str):
+        try:
+            if not launcher_token:
+                raise ValueError("No current launcher registration")
+            return {"proof": launcher_proof(launcher_token, nonce)}
+        except ValueError as exc:
+            raise HTTPException(404, "Worldroom launcher is not available.") from exc
+
     @app.post("/v1/session")
     def session(body: SessionRequest, response: Response):
         with room.lock:
-            if (
-                not launch[0]
-                or time.monotonic() > launch[1]
-                or not secrets.compare_digest(launch[0], body.token)
-            ):
+            tick = time.monotonic()
+            for old, until in list(redeemed.items()):
+                if tick >= until:
+                    del redeemed[old]
+            for old, (_, until) in list(sessions.items()):
+                if tick >= until:
+                    del sessions[old]
+            initial = (
+                launch[0] and tick <= launch[1] and body.token.isascii()
+                and secrets.compare_digest(launch[0], body.token)
+            )
+            ticket = (
+                launcher_token
+                and body.token not in redeemed
+                and verify_browser_ticket(launcher_token, body.token)
+            )
+            if not (initial or ticket):
                 raise HTTPException(403, "This launch link expired or was already used.")
-            launch[0] = None
+            if initial:
+                launch[0] = None
+            else:
+                redeemed[body.token] = tick + 180
             sid, csrf = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
-            sessions[sid] = (csrf, time.monotonic() + 86400)
-        response.set_cookie("worldroom-session", sid, httponly=True, samesite="strict", path="/")
+            sessions[sid] = (csrf, tick + 86400)
+        response.set_cookie(cookie, sid, httponly=True, samesite="strict", path="/", max_age=86400)
         return {"csrf": csrf}
 
     @app.get("/v1/session", dependencies=[Depends(owner)])
     def resume(request: Request):
-        return {"csrf": sessions[request.cookies["worldroom-session"]][0]}
+        return {"csrf": sessions[request.cookies[cookie]][0]}
 
     from fastapi import APIRouter
 
     api = APIRouter(prefix="/v1", dependencies=[Depends(owner)])
+
+    @api.get("/worlds")
+    def worlds():
+        return {"worlds": [
+            {"id": row["id"], "name": row["name"], "running": row["running"]}
+            for row in registered_worlds() if row.get("origin") != origin
+        ]}
+
+    @api.post("/worlds/open")
+    def switch_world(body: dict):
+        identity = body.get("id")
+        if set(body) != {"id"} or not isinstance(identity, str) or not re.fullmatch(r"[0-9a-f]{64}", identity):
+            raise HTTPException(422, "Choose a registered world.")
+        try:
+            return {"url": world_open_link(identity)}
+        except (ValueError, KeyError) as exc:
+            raise HTTPException(404, "That world is not registered.") from exc
+        except (OSError, RuntimeError) as exc:
+            raise HTTPException(503, "Could not open that world. Try its local launcher.") from exc
 
     @api.get("/health")
     def readiness():
@@ -447,6 +499,12 @@ def create_app(store, origin, launch_token, ui=None):
             body.key,
             "Name this world",
         )
+        if body.branch == "main" and launcher_token:
+            # Renaming the world must succeed even if its launcher hint cannot be saved.
+            try:
+                rename_registered_world(store.path, title)
+            except (OSError, RuntimeError):
+                pass
         return {**revision, "projectTitle": title}
 
     @api.get("/state")

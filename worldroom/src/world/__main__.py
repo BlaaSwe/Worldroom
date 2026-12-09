@@ -7,9 +7,9 @@ from pathlib import Path
 import secrets
 import socket
 import sys
-import threading
 import webbrowser
 
+from . import lifecycle
 from .storage import Store, DomainError
 
 
@@ -40,6 +40,41 @@ def process_lock(project):
         stream.close()
 
 
+def _serve(args):
+    with process_lock(args.project), socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
+        store = Store(args.project)
+        listener.bind(("127.0.0.1", args.port))
+        listener.listen(128)
+        origin = f"http://127.0.0.1:{listener.getsockname()[1]}"
+        token = secrets.token_urlsafe(36)
+        secret = secrets.token_urlsafe(36)
+        print("Worldroom project:", store.path, flush=True)
+        print("Local address:", origin, flush=True)
+        if args.action == "open":
+            # Explicit foreground mode preserves the one-time link for test and manual setup.
+            print("One-time browser link:", origin + "/#token=" + token, flush=True)
+        from .api import create_app
+        from .application import stable
+        from .archives import clean_abandoned_exports
+        import uvicorn
+
+        clean_abandoned_exports(store)
+        app = create_app(store, origin, token, launcher_token=secret)
+        if args.demo and not store.state():
+            from .fixture import load_demo
+
+            load_demo(app.state.workroom, "main", store.head())
+        server = uvicorn.Server(
+            uvicorn.Config(app, access_log=False, log_level="warning", workers=1)
+        )
+        project_info = store.lookup("main", stable(store.project_id, "project-info")) or {}
+        lifecycle.record_world(args.project, origin, secret, name=project_info.get("title"))
+        try:
+            server.run(sockets=[listener])
+        finally:
+            lifecycle.record_world(args.project, None, None)
+
+
 def main():
     parser = argparse.ArgumentParser(prog="worldroom")
     sub = parser.add_subparsers(dest="action", required=True)
@@ -52,6 +87,10 @@ def main():
         action="store_true",
         help="Seed an empty project with the fictional Tern Reach fixture.",
     )
+    run = sub.add_parser("_serve", help=argparse.SUPPRESS)
+    run.add_argument("project", type=Path)
+    run.add_argument("--port", default=0, type=int)
+    run.add_argument("--demo", action="store_true")
     restore = sub.add_parser("import", help="Restore a portable archive into a new directory.")
     restore.add_argument("archive", type=Path)
     restore.add_argument("destination", type=Path)
@@ -103,34 +142,17 @@ def main():
             parser.error("Choose an existing Worldroom project.")
         print(Store(args.project).backup(args.destination))
         return
-    with process_lock(args.project), socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
-        store = Store(args.project)
-        listener.bind(("127.0.0.1", args.port))
-        # Queue the browser connection while the HTTP framework and optional adapters load.
-        listener.listen(128)
-        origin = f"http://127.0.0.1:{listener.getsockname()[1]}"
-        token = secrets.token_urlsafe(36)
-        url = origin + "/#token=" + token
-        print("Worldroom project:", store.path, flush=True)
-        print("Local address:", origin, flush=True)
-        if args.no_browser:
-            print("One-time browser link:", url, flush=True)
-        else:
-            threading.Thread(target=webbrowser.open, args=(url,), daemon=True).start()
-        from .api import create_app
-        from .archives import clean_abandoned_exports
-        import uvicorn
-
-        clean_abandoned_exports(store)
-        app = create_app(store, origin, token)
-        if args.demo and not store.state():
-            from .fixture import load_demo
-
-            load_demo(app.state.workroom, "main", store.head())
-        server = uvicorn.Server(
-            uvicorn.Config(app, access_log=False, log_level="warning", workers=1)
-        )
-        server.run(sockets=[listener])
+    if args.action == "_serve" or args.no_browser:
+        _serve(args)
+        return
+    try:
+        url = lifecycle.project_open_link(args.project, port=args.port, demo=args.demo)
+    except lifecycle.LauncherError as exc:
+        parser.exit(1, f"{exc}\n")
+    print("Worldroom project:", args.project.resolve(), flush=True)
+    print("Local address:", url.split("/#", 1)[0], flush=True)
+    if not webbrowser.open(url):
+        parser.exit(1, "Worldroom is running, but your system could not open the browser.\n")
 
 
 if __name__ == "__main__":

@@ -9,10 +9,10 @@
 ## Quick start
 
 1. Extract the Windows ZIP into a writable folder and open `Start-Worldroom.cmd`.
-2. Leave the launcher running. Your browser opens the workspace, and Worldroom creates `worlds/My World` beside the launcher.
+2. The launcher opens the workspace and runs the server in the background. Worldroom creates `worlds/My World` beside the launcher.
 3. Write in **Notebook** or choose **Load example world** to explore Tern Reach, the fictional world shown in these screenshots.
 
-To reopen an existing world, drag its project folder onto `Start-Worldroom.cmd`. You can also [run Worldroom from source](worldroom/README.md#run-from-source).
+Close the browser whenever you like. Reopen from the launcher or use **Switch world** in another Worldroom window. Drag a project folder onto the launcher to register it. You can also [run Worldroom from source](worldroom/README.md#run-from-source).
 
 ## What you can do
 

@@ -8,7 +8,7 @@ The [0.1.1 plan audit](PLAN-AUDIT.md) maps all four original plans to the implem
 
 ## Open a world
 
-On Windows x64, extract the portable distribution to a writable folder and double-click **Start-Worldroom.cmd**. The launcher opens your browser and creates **worlds/My World** alongside the launcher. Keep the launcher window running while you work. Closing it stops the local service. To open another world, drop its project folder on the launcher or pass its path as the launcher's first argument.
+On Windows x64, extract the portable distribution to a writable folder and double-click **Start-Worldroom.cmd**. The launcher opens your browser and creates **worlds/My World** alongside the launcher. The local server keeps running when you close the browser or launcher. Open the launcher again to return to the same running world without restarting it. Choose **Switch world** to open any previously launched project. To register another existing world, drop its project folder on the launcher or pass its path as the launcher's first argument.
 
 Write a passage in **Notebook**, or choose **Load example world** in an empty project. Tern Reach is fictional sample material. To try the worked example, open **Experiments**, compare **Open Kiln** against **main**, select the school renewal circle and preview the selection. Add its licensing prerequisite to adopt both. The school remains in East Loft. Open **Review** to see how that move affected the two agents' proposals.
 

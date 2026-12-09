@@ -74,6 +74,9 @@ function scopes() {
     document.querySelector("#project").innerHTML = readOnly()
         ? esc(projectTitle)
         : `<button class="world-name" title="Rename world" data-action="rename"><span>${esc(projectTitle)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 19l4-1 10-10-3-3L6 15zM14 7l3 3"/></svg></button>`;
+    document.querySelector("#project + [data-action=switch-worlds]")?.remove();
+    if (!readOnly())
+        document.querySelector("#project").insertAdjacentHTML("afterend", button("switch-worlds", "Switch world", "small"));
     document.querySelector(".quick-search").hidden = false;
     const views = {
         author: "Author",
@@ -162,7 +165,7 @@ function errorScreen(e) {
     main.setAttribute("aria-busy", "false");
     delete main.dataset.surface;
     main.innerHTML =
-        heading("Open your workroom", "Open the access link printed by the local launcher.") +
+        heading("Open your workroom", "Run the Worldroom launcher again to reopen this world. You do not need to stop the server.") +
             `<p class="guard-text">${esc(e instanceof Error ? e.message : e)}</p><div class="actions">${button("retry", "Try again", "secondary")}</div>`;
 }
 async function boot() {
@@ -439,8 +442,26 @@ async function click(action, id) {
             return extra.archiveJob(id);
         case "archive-cancel":
             return extra.cancelArchive(id);
+        case "switch-worlds": {
+            const result = await api("worlds");
+            dialog("Switch world", '<p>The current world keeps running in the background.</p>' +
+                (result.worlds.length
+                    ? '<div class="stack">' + result.worlds.map((world) => '<div class="actions">' + button("open-world", world.name, "secondary", world.id) +
+                        '<span class="hint">' + (world.running ? "Running" : "Closed") + "</span></div>").join("") + "</div>"
+                    : '<p>No other worlds have been opened with this launcher yet.</p>'));
+            return;
+        }
+        case "open-world": {
+            await n.flushDraft();
+            const result = await api("worlds/open", { id });
+            const url = new URL(result.url);
+            if (url.protocol !== "http:" || url.hostname !== "127.0.0.1" || !url.hash.startsWith("#token="))
+                throw Error("The launcher returned an invalid local address.");
+            location.assign(url.href);
+            return;
+        }
         case "rename":
-            return dialog("Name this world", `<form id="rename-world">${field("World title", `<input name="title" required maxlength="200" value="${esc(document.querySelector("#project")?.textContent)}">`)}<button class="primary">Save world title</button></form>`);
+            return dialog("Name this world", `<form id="rename-world">${field("World title", `<input name="title" required maxlength="200" value="${esc(document.querySelector(".world-name")?.textContent)}">`)}<button class="primary">Save world title</button></form>`);
         case "oci-run":
             return extra.runOci(id);
         case "oci-revoke":
