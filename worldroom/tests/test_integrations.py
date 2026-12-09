@@ -833,7 +833,9 @@ def test_multimodal_and_tools_use_only_consented_material(integrated, monkeypatc
         listener.join(2)
 
 
-@pytest.mark.parametrize("mode,revision", [("legacy", "2025-11-25"), ("2026-07-28", "2026-07-28")])
+@pytest.mark.parametrize(
+    "mode,revision", [("legacy", "2025-11-25"), ("2026-07-28", "2026-07-28")]
+)
 def test_real_stdio_eras(tmp_path, monkeypatch, mode, revision):
     """Genuine MCP SDK client/server over pipes; no external model is involved."""
     from mcp.client.client import Client
@@ -846,7 +848,9 @@ def test_real_stdio_eras(tmp_path, monkeypatch, mode, revision):
     origin = f"http://127.0.0.1:{sock.getsockname()[1]}"
     app = create_app(store, origin, "wire-ticket")
     server = uvicorn.Server(uvicorn.Config(app, log_level="error", access_log=False))
-    runner = threading.Thread(target=server.run, kwargs={"sockets": [sock]}, daemon=True)
+    runner = threading.Thread(
+        target=server.run, kwargs={"sockets": [sock]}, daemon=True
+    )
     runner.start()
     try:
         for _ in range(100):
@@ -854,7 +858,9 @@ def test_real_stdio_eras(tmp_path, monkeypatch, mode, revision):
                 break
             time.sleep(0.025)
         with TestClient(app, base_url=origin, headers={"Origin": origin}) as c:
-            c.headers["X-CSRF-Token"] = c.post("/v1/session", json={"token": "wire-ticket"}).json()["csrf"]
+            c.headers["X-CSRF-Token"] = c.post(
+                "/v1/session", json={"token": "wire-ticket"}
+            ).json()["csrf"]
             g, _ = grant(c)
         params = StdioServerParameters(
             command=sys.executable,
@@ -869,8 +875,20 @@ def test_real_stdio_eras(tmp_path, monkeypatch, mode, revision):
             async with Client(stdio_client(params), mode=mode) as model_client:
                 assert model_client.protocol_version == revision
                 names = {tool.name for tool in (await model_client.list_tools()).tools}
-                assert names == {"context_build", "world_read"}
-                reply = await model_client.call_tool("context_build", {"task": "Show ships"})
+                assert names == {
+                    "context_build",
+                    "world_read",
+                    "world_capabilities",
+                    "world_search",
+                    "world_neighborhood",
+                    "world_timeline",
+                    "world_catalog",
+                }
+                empty = await model_client.call_tool("world_search", {"query": "ships"})
+                assert not empty.is_error and empty.structured_content["records"] == []
+                reply = await model_client.call_tool(
+                    "context_build", {"task": "Show ships"}
+                )
                 assert not reply.is_error and reply.structured_content["records"] == []
 
         asyncio.run(asyncio.wait_for(run(), 30))
@@ -934,3 +952,287 @@ def test_opt_in_live_cloud_provider(integrated, provider):
     assert entry["state"] == "awaiting_review", entry.get("error")
     assert entry["result"]["text"].strip() and entry["result"]["usage"]
     assert entry["maxProviderCalls"] == 1 and store.head() == revision
+
+
+def test_mcp_navigation_uses_the_granted_view_and_branch(integrated):
+    store, client = integrated
+    head = store.head()
+    events = [
+        {
+            "id": "public-event",
+            "kind": "Event",
+            "title": "Spaceships arrive",
+            "visibility": "public",
+        },
+        {
+            "id": "private-event",
+            "kind": "Event",
+            "title": "The reserved coil",
+            "visibility": "author",
+        },
+    ]
+    store.commit(
+        "main",
+        head,
+        [{"id": "events", "ops": [{"op": "put", "record": r} for r in events]}],
+        "owner",
+        "events",
+    )
+    _, reader = grant(client, view="reader")
+    _, author = grant(client)
+    caps = client.post("/v1/agent/capabilities", headers=reader, json={}).json()
+    assert caps["branch"] == "published" and caps["project"] == "published"
+    assert "world_search" in caps["tools"] and "audience_preview" not in caps["tools"]
+    states = client.get("/v1/state?view=reader").json()["records"]
+    public_event = next(r["id"] for r in states if r["title"] == "Spaceships arrive")
+    for route, payload in (
+        ("search", {"query": "Spaceships"}),
+        ("catalog", {"kinds": ["Event"], "limit": 1}),
+        ("timeline", {"limit": 1}),
+        ("neighborhood", {"id": public_event}),
+    ):
+        res = client.post("/v1/agent/" + route, headers=reader, json=payload)
+        assert res.status_code == 200 and public_event in res.text, res.text
+        assert "private-event" not in res.text and "reserved coil" not in res.text
+    for route in (
+        "review-list",
+        "audience-preview",
+        "import-preview",
+        "import",
+        "experiment-compare",
+    ):
+        assert (
+            client.post("/v1/agent/" + route, headers=reader, json={}).status_code
+            == 403
+        )
+    assert (
+        client.post(
+            "/v1/agent/search",
+            headers=reader,
+            json={"query": "ships", "view": "author"},
+        ).status_code
+        == 403
+    )
+    assert (
+        client.post(
+            "/v1/agent/catalog", headers=author, json={"branch": "ungranted"}
+        ).status_code
+        == 403
+    )
+    owner = client.post(
+        "/v1/agent/neighborhood", headers=author, json={"id": "public-event"}
+    )
+    assert owner.status_code == 200 and "public-event" in owner.text, owner.text
+
+
+def test_mcp_import_preserves_exact_bytes_and_anchors_native_candidates(integrated):
+    store, c = integrated
+    _, h = grant(c, actions=["context", "propose", "import", "review"])
+    head = store.head()
+    original = (
+        b"\xef\xbb\xbf# The Crown\r\n\r\nThe harbor guild records a founding oath.\r\n"
+    )
+    raw = {
+        "title": "Original notes",
+        "format": "markdown",
+        "contentBase64": base64.b64encode(original).decode(),
+    }
+    preview = c.post("/v1/agent/import-preview", headers=h, json={**raw, "limit": 1})
+    assert preview.status_code == 200, preview.text
+    first = preview.json()
+    assert first["nextOffset"] == 1 and first["total"] == 2 and store.head() == head
+    assert (
+        c.post(
+            "/v1/agent/import-preview", headers=h, json={**raw, "content": "conflict"}
+        ).status_code
+        == 422
+    )
+    chosen = first["candidates"][0]["id"]
+    source = first["source"]["id"]
+
+    def context():
+        return c.post(
+            "/v1/agent/context", headers=h, json={"task": "Import the chosen source."}
+        ).json()
+
+    def request(packet, key, **extra):
+        return c.post(
+            "/v1/agent/import",
+            headers=h,
+            json={
+                **raw,
+                "contextReceipt": packet["contextReceipt"],
+                "baseRev": packet["revision"],
+                "key": key,
+                **extra,
+            },
+        )
+
+    packet = context()
+    assert request(packet, "too-soon", selected=[chosen]).status_code == 409
+    draft = request(packet, "preserve")
+    assert draft.status_code == 200 and not draft.json()["headAdvanced"], draft.text
+    assert request(packet, "preserve").json()["proposal"] == draft.json()["proposal"]
+    assert store.head() == head and not store.lookup("main", source)
+    _, another = grant(c, actions=["review"])
+    assert (
+        c.post("/v1/agent/review-list", headers=another, json={}).json()["proposals"]
+        == []
+    )
+    assert (
+        c.post(
+            "/v1/agent/review-read",
+            headers=another,
+            json={"id": draft.json()["proposal"]},
+        ).status_code
+        == 404
+    )
+    assert (
+        c.post("/v1/agent/review-list", headers=h, json={}).json()["proposals"][0]["id"]
+        == draft.json()["proposal"]
+    )
+
+    def accept(draft, key):
+        p = draft.json()
+        res = c.post(
+            "/v1/review",
+            json={
+                "proposal": p["proposal"],
+                "branch": "main",
+                "expectedHead": store.head(),
+                "key": key,
+                "accept": p["items"],
+                "reject": [],
+            },
+        )
+        assert res.status_code == 200, res.text
+
+    accept(draft, "owner-accept-source")
+    record = store.lookup("main", source)
+    assert record["visibility"] == "author" and store.blob(record["blob"]) == original
+    excerpt = c.post(
+        "/v1/agent/source-excerpt", headers=h, json={"id": source, "length": 11}
+    ).json()
+    assert (
+        excerpt["text"] == "# The Crown"
+        and excerpt["anchor"]["version"] == record["version"]
+    )
+    packet = context()
+    interpretation = request(packet, "transcribe", selected=[chosen])
+    assert interpretation.status_code == 200, interpretation.text
+    test = c.post(
+        "/v1/agent/review-read",
+        headers=h,
+        json={
+            "id": interpretation.json()["proposal"],
+            "selected": [chosen],
+        },
+    )
+    assert test.status_code == 200 and test.json()["canAccept"], test.text
+    guard = test.json()["items"][0]
+    assert guard["reads"][guard["operations"][0]["id"]] is None
+    accept(interpretation, "owner-accept-block")
+    block = next(r for r in store.state().values() if r["kind"] == "Block")
+    assert block["anchors"][0]["quote"] == "# The Crown"
+    assert (
+        block["anchors"][0]["sourceId"] == record["id"]
+        and block["anchors"][0]["version"] == record["version"]
+    )
+    coverage = c.post("/v1/agent/source-coverage", headers=h, json={"id": source})
+    assert (
+        coverage.status_code == 200 and coverage.json()["transcribedCharacters"] == 11
+    ), coverage.text
+    assert coverage.json()["interpretedCharacters"] == 0
+    store.commit(
+        "main",
+        store.head(),
+        [
+            {
+                "id": "owner-edit",
+                "ops": [
+                    {"op": "put", "record": {**block, "text": "Author revision."}},
+                ],
+            }
+        ],
+        "owner",
+        "edit-imported-block",
+    )
+    duplicate = request(context(), "repeat-after-edit", selected=[chosen])
+    assert (
+        duplicate.status_code == 409
+        and store.lookup("main", block["id"])["text"] == "Author revision."
+    )
+    check = c.post("/v1/agent/check", headers=h, json={})
+    assert check.status_code == 200 and check.json()["type"] == "deterministic"
+    assert c.get("/v1/reports").json()["checks"] == []
+    assert c.post("/v1/withdraw", json={"id": source}).status_code == 200
+    assert (
+        c.post("/v1/agent/source-excerpt", headers=h, json={"id": source}).status_code
+        == 404
+    )
+
+
+def test_mcp_audience_and_comparison_require_explicit_scope_and_never_adopt(integrated):
+    store, c = integrated
+    base = store.head()
+    store.fork("trial", base)
+    store.fork("other", base)
+    store.commit(
+        "trial",
+        base,
+        [
+            {
+                "id": "trial-scene",
+                "ops": [
+                    {
+                        "op": "put",
+                        "record": {
+                            "id": "trial-scene",
+                            "kind": "Document",
+                            "title": "Trial scene",
+                            "visibility": "author",
+                        },
+                    }
+                ],
+            }
+        ],
+        "owner",
+        "trial",
+    )
+    denied = c.post(
+        "/v1/agent/grants", json={"view": "reader", "actions": ["audience"]}
+    )
+    assert denied.status_code == 422
+    _, h = grant(c, actions=["audience", "compare"], compareBranches=["trial"])
+    projected = c.post(
+        "/v1/agent/audience-preview", headers=h, json={"audience": "reader"}
+    )
+    assert projected.status_code == 200 and "secret-coil" not in projected.text
+    assert (
+        c.post(
+            "/v1/agent/audience-preview", headers=h, json={"audience": "author"}
+        ).status_code
+        == 422
+    )
+    cmp = c.post(
+        "/v1/agent/experiment-compare", headers=h, json={"otherBranch": "trial"}
+    )
+    assert cmp.status_code == 200 and "Trial scene" in cmp.text, cmp.text
+    pinned = c.post(
+        "/v1/agent/experiment-compare", headers=h,
+        json={"otherBranch": "trial", "baseline": cmp.json()["base"]},
+    )
+    assert pinned.status_code == 200 and pinned.json()["base"] == base
+    assert (
+        c.post(
+            "/v1/agent/experiment-compare", headers=h, json={"otherBranch": "other"}
+        ).status_code
+        == 403
+    )
+    assert c.post("/v1/agent/apply", headers=h, json={}).status_code == 403
+    assert store.head() == base and "trial-scene" not in store.state()
+    assert c.post("/v1/withdraw", json={"id": "trial-scene"}).status_code == 200
+    denied = c.post(
+        "/v1/agent/experiment-compare", headers=h, json={"otherBranch": "trial"}
+    )
+    assert denied.status_code == 403 and "Trial scene" not in denied.text, denied.text

@@ -18,12 +18,17 @@ from fastapi import HTTPException, Request, Response
 
 from . import providers
 from . import media
+from .bridge import WORKFLOW_TOOLS
 from .contracts import read_page, track_kwargs
 from ..commands import Commands
 from .. import projections
 from ..research import fetch_source
 from ..storage import DomainError
 from .policy import Grants, digest, fail, integer, vault_key
+
+
+AUTHOR_ACTIONS = {"apply", "research", "import", "review", "audience", "compare"}
+GRANT_ACTIONS = AUTHOR_ACTIONS | {"read", "context", "propose"}
 
 
 def _text(data, key, max_length=4000, default=None):
@@ -219,7 +224,7 @@ def install_routes(app, store, owner, context_fn, propose_fn, commit_fn=None, or
                 "propose": "changes.propose",
                 "apply": "changes.commit",
                 "research": "source.capture",
-            }[action]
+            }.get(action)
         ):
             fail(400, "wrong command for this tool")
         trace_call(request, grant, action)
@@ -332,33 +337,55 @@ def install_routes(app, store, owner, context_fn, propose_fn, commit_fn=None, or
         if (
             not isinstance(actions, list)
             or not actions
-            or any(x not in ("read", "context", "propose", "apply", "research") for x in actions)
+            or any(not isinstance(x, str) or x not in GRANT_ACTIONS for x in actions)
         ):
             fail(422, "invalid grant actions")
-        if view != "author" and any(a in actions for a in ("apply", "research")):
+        if view != "author" and any(a in actions for a in AUTHOR_ACTIONS):
             fail(422, "restricted projections support reads and private suggestions")
         ids, kinds = _list(body, "allowedIds", 100), _list(body, "allowedKinds", 30)
         hosts = _list(body, "allowHosts", 16)
         if "research" in actions and (not hosts or "propose" not in actions):
-            fail(422, "research requires proposal permission and explicit public HTTPS hosts")
+            fail(
+                422,
+                "research requires proposal permission and explicit public HTTPS hosts",
+            )
+        counterparts = _list(body, "compareBranches", 16)
+        if "import" in actions and "propose" not in actions:
+            fail(422, "import requires proposal permission")
+        if "compare" in actions:
+            if not counterparts or branch in counterparts:
+                fail(
+                    422, "compare requires an explicitly allowlisted counterpart branch"
+                )
+            for counterpart in counterparts:
+                store.head(counterpart)
+        elif counterparts:
+            fail(422, "counterpart branches require comparison permission")
         if "apply" in actions and (commit_fn is None or (branch == "main" and not ids)):
             fail(422, "main auto-apply needs an object allowlist")
         policy = {
             "branch": branch,
             "view": view,
             "reveal": reveal,
-            "revealTrack": _text(body, "revealTrack", 180) if body.get("revealTrack") is not None else None,
+            "revealTrack": _text(body, "revealTrack", 180)
+            if body.get("revealTrack") is not None
+            else None,
             "allowHistory": view == "author" and body.get("allowHistory") is True,
             "actions": sorted(set(actions)),
             "allowedIds": ids,
             "allowedKinds": kinds,
             "allowHosts": hosts,
-            "maxResearchBytes": integer(body, "maxResearchBytes", 200_000, 256, 2_000_000),
+            "compareBranches": sorted(set(counterparts)),
+            "maxResearchBytes": integer(
+                body, "maxResearchBytes", 200_000, 256, 2_000_000
+            ),
             "maxOperations": integer(body, "maxOperations", 10, 1, 100),
         }
         with grant_lock:
             return grants.create(
-                policy, integer(body, "ttlMinutes", 60, 1, 10080), integer(body, "maxCalls", 100, 1, 10000)
+                policy,
+                integer(body, "ttlMinutes", 60, 1, 10080),
+                integer(body, "maxCalls", 100, 1, 10000),
             )
 
     @app.delete("/v1/agent/grants/{gid}")
@@ -370,8 +397,18 @@ def install_routes(app, store, owner, context_fn, propose_fn, commit_fn=None, or
 
     @app.get("/v1/agent/tools")
     def allowed_tools(request: Request):
-        grant = grants.authorize(request.headers.get("authorization", ""), consume=False)
-        return {"actions": grant["actions"], "view": grant["view"]}
+        grant = grants.authorize(
+            request.headers.get("authorization", ""), consume=False
+        )
+        return {
+            "actions": grant["actions"],
+            "view": grant["view"],
+            "workflowTools": [
+                name
+                for name, tool in WORKFLOW_TOOLS.items()
+                if tool[0] in grant["actions"]
+            ],
+        }
 
     @app.get("/v1/agent/discovery/{gid}")
     def prove_service(gid: str, nonce: str):
@@ -455,6 +492,12 @@ def install_routes(app, store, owner, context_fn, propose_fn, commit_fn=None, or
         ):
             fail(403, "context receipt outside this grant or revision")
         return manifest
+
+    from .workflows import install_workflow_routes
+
+    install_workflow_routes(
+        app, store, grants, grant_lock, agent_scope, tracked, attach_reads, propose_fn
+    )
 
     @app.post("/v1/agent/research")
     @tracked

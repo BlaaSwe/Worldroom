@@ -97,6 +97,168 @@ TOOLS = {
 }
 
 
+PAGE = {"type": "integer", "minimum": 1, "maximum": 100}
+OFFSET = {"type": "integer", "minimum": 0, "maximum": 1000000}
+IDS = {"type": "array", "items": STRING, "maxItems": 100}
+
+# Catalog entries are resolved by tools/list against the active grant; these do
+# not grant permission to invoke an HTTP route outside this fixed vocabulary.
+WORKFLOW_TOOLS = {
+    "world_capabilities": (
+        "read",
+        "capabilities",
+        "Inspect your current Worldroom branch, view, permissions and safe continuation limits.",
+        {},
+        (),
+    ),
+    "world_search": (
+        "read",
+        "search",
+        "Search records in the assigned branch and audience. Returns visible IDs, titles and excerpts.",
+        {"query": STRING, "limit": PAGE},
+        ("query",),
+    ),
+    "world_neighborhood": (
+        "read",
+        "neighborhood",
+        "Follow references and backlinks one or two steps in the assigned view.",
+        {"id": STRING, "depth": {"type": "integer", "enum": [1, 2]}, "limit": PAGE},
+        ("id",),
+    ),
+    "world_timeline": (
+        "read",
+        "timeline",
+        "Read a page of events in the assigned view, with calendar tracks, partial order and cycle warnings.",
+        {"limit": PAGE, "offset": OFFSET},
+        (),
+    ),
+    "world_catalog": (
+        "read",
+        "catalog",
+        "Browse visible records by kind: for example Document, Block, Source, Entity, Frame, Route, Claim or Rule.",
+        {"kinds": IDS, "limit": PAGE, "offset": OFFSET},
+        (),
+    ),
+    "world_check": (
+        "review",
+        "check",
+        "Evaluate declared rules, scoped exceptions and single-valued predicates in this author branch. Dry run only.",
+        {"focus": IDS, "at": {"type": "object"}, "offset": OFFSET, "limit": PAGE},
+        (),
+    ),
+    "source_coverage": (
+        "review",
+        "source-coverage",
+        "Reconcile a source against exact pinned evidence. Separates transcribed text, interpreted text, stale anchors and unanchored links.",
+        {"id": STRING, "offset": OFFSET, "limit": PAGE},
+        ("id",),
+    ),
+    "source_excerpt": (
+        "review",
+        "source-excerpt",
+        "Read an exact excerpt from the original text of a reviewed source. Returns a versioned citation anchor when the span fits the saved record text.",
+        {
+            "id": STRING,
+            "start": {"type": "integer", "minimum": 0, "maximum": 2000000},
+            "length": {"type": "integer", "minimum": 1, "maximum": 40000},
+        },
+        ("id",),
+    ),
+    "source_import_preview": (
+        "import",
+        "import-preview",
+        "Inspect supplied UTF-8 bytes without writing. Returns the source ID, byte digest, and a page of candidate paragraph or map IDs. Use content or contentBase64, not a local path.",
+        {
+            "title": STRING,
+            "format": STRING,
+            "content": STRING,
+            "contentBase64": STRING,
+            "offset": OFFSET,
+            "limit": PAGE,
+        },
+        ("title", "format"),
+    ),
+    "source_import": (
+        "import",
+        "import",
+        "Propose exact source preservation or selected native candidates. Omit selected to propose the private original; once the owner accepts it, refresh context and pass selected IDs for an anchored interpretation proposal.",
+        {
+            **dict.fromkeys(
+                (
+                    "title",
+                    "format",
+                    "content",
+                    "contentBase64",
+                    "baseRev",
+                    "contextReceipt",
+                    "key",
+                ),
+                STRING,
+            ),
+            "selected": IDS,
+        },
+        ("title", "format", "baseRev", "contextReceipt", "key"),
+    ),
+    "review_list": (
+        "review",
+        "review-list",
+        "List this grant's proposals and their current status on the assigned branch, without accepting or rejecting anything.",
+        {"offset": OFFSET, "limit": PAGE},
+        (),
+    ),
+    "review_read": (
+        "review",
+        "review-read",
+        "Inspect this grant's proposal items, validation, read guards and requirements. Pass selected IDs for a non-mutating dependency and stale-head check.",
+        {"id": STRING, "selected": IDS, "offset": OFFSET, "limit": PAGE},
+        ("id",),
+    ),
+    "audience_preview": (
+        "audience",
+        "audience-preview",
+        "Preview what a specific non-author audience sees on the assigned branch. Does not publish or change the author grant.",
+        {
+            "audience": {
+                "type": "string",
+                "enum": ["reader", "player", "gm", "developer", "collaborator"],
+            },
+            "at": {"type": "integer", "minimum": 0, "maximum": 1000000},
+            "track": STRING,
+            "kinds": IDS,
+            "limit": PAGE,
+            "offset": OFFSET,
+        },
+        ("audience",),
+    ),
+    "experiment_compare": (
+        "compare",
+        "experiment-compare",
+        "Preview adopting changes between the grant branch and an explicitly allowed counterpart. Pass selected change IDs to inspect dependencies and conflicts. Never adopts.",
+        {
+            "otherBranch": STRING,
+            "baseline": STRING,
+            "direction": {"type": "string", "enum": ["into-grant", "from-grant"]},
+            "selected": IDS,
+            "limit": PAGE,
+            "offset": OFFSET,
+        },
+        ("otherBranch",),
+    ),
+}
+TOOLS.update(
+    {
+        name: (action, "/v1/agent/" + route, description, schema(fields, required))
+        for name, (
+            action,
+            route,
+            description,
+            fields,
+            required,
+        ) in WORKFLOW_TOOLS.items()
+    }
+)
+
+
 class Broker:
     def __init__(self, url, token, instance=None):
         parts = urlsplit(url)
@@ -175,6 +337,7 @@ async def serve(broker):
                 t.Tool(name=name, description=description, input_schema=spec)
                 for name, (action, _, description, spec) in TOOLS.items()
                 if action in allowed
+                and (name not in WORKFLOW_TOOLS or name in grant.get("workflowTools", []))
             ]
         )
 

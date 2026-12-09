@@ -34,7 +34,7 @@ To reopen an existing world, drag its project folder onto `Start-Worldroom.cmd`.
 
 ## Bring your own AI
 
-AI is optional. In **AI connections**, grant an external client branch-scoped access through MCP, choose a local Ollama model or configure an OpenAI or Anthropic API key. Preview what the app will send to a model and review suggested changes before adopting them. [Connection setup](worldroom/README.md#connect-ai) · [Verified clients and models](worldroom/verification/INTEGRATIONS.md)
+AI is optional. In **AI connections**, grant an external client branch-scoped access through MCP, choose a local Ollama model or configure an OpenAI or Anthropic API key. Preview what the app will send to a model and review suggested changes before adopting them. [Connection setup](worldroom/README.md#connect-ai) · [Verified clients and models](worldroom/verification/INTEGRATIONS.md) · [Agent workflows and permissions](MCP-WORKFLOWS.md)
 
 ## Project data and development
 

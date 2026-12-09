@@ -76,6 +76,9 @@ export async function fillAgents() {
     : empty("No runs yet.");
 }
 export function grantDialog() {
+  const otherBranches = Object.keys(ctx.data?.branches || {})
+    .filter((name) => name !== ctx.branch)
+    .sort();
   dialog(
     "Create scoped agent grant",
     `<form id="grant-form"><p class="hint">Applies to branch ${esc(ctx.branch)}. A cloud-backed client can send the material it reads to its provider. Restricted viewpoints can submit private draft suggestions for review.</p>${field("Viewpoint", `<select name="view">${options(["author", "reader", "player", "gm", "developer", "collaborator"])}</select>`)}${field("Grant reveal track", `<input name="revealTrack" maxlength="160" value="${esc(ctx.revealTrack)}" placeholder="Default">`)}${field("Permitted actions", `<select name="policy">${opt("discuss", "Read and discuss")}${opt("propose", "Propose changes for review", true)}${opt("apply", ctx.branch === "main" ? "Automatically edit selected links" : "Explore freely on this experiment")}</select>`)}${field(
@@ -83,7 +86,13 @@ export function grantDialog() {
       `<select name="allowedIds" multiple size="4">${rows()
         .map((r) => opt(r.id, r.title))
         .join("")}</select>`,
-    )}<div class="input-row">${field("Expires in minutes", '<input type="number" name="ttlMinutes" min="1" max="10080" value="60" required>')}${field("Maximum tool calls", '<input type="number" name="maxCalls" min="1" max="10000" value="100" required>')}</div><details><summary>Research and edit budgets</summary><label class="chip-check"><input name="allowHistory" type="checkbox"> Include rejected or superseded material when explicitly requested by an author</label><label class="chip-check"><input name="research" type="checkbox"> Permit public-source research on specific hosts</label>${field("Research hostnames (comma separated)", '<input name="allowHosts" placeholder="archive.example.org">')}${field("Maximum bytes per research request", '<input type="number" name="maxResearchBytes" value="200000" min="1" max="2000000">')}${field("Maximum automatic edit operations", '<input type="number" name="maxOperations" value="10" min="1" max="100">')}</details><button class="primary">Issue grant</button></form>`,
+    )}<div class="input-row">${field("Expires in minutes", '<input type="number" name="ttlMinutes" min="1" max="10080" value="60" required>')}${field("Maximum tool calls", '<input type="number" name="maxCalls" min="1" max="10000" value="100" required>')}</div><details><summary>Agent workflows (author only)</summary>
+    <p class="hint">These are optional. Compare exposes the chosen branches. Audience preview uses the same visibility rules as publication.</p>
+    <label class="chip-check"><input name="importSource" type="checkbox"> Import supplied source text for review</label>
+    <label class="chip-check"><input name="reviewProposals" type="checkbox"> Inspect own proposals, read original sources and run checks</label>
+    <label class="chip-check"><input name="previewAudience" type="checkbox"> Preview audience views</label>
+    ${field("Branches allowed for comparison", `<select name="compareBranches" multiple size="4">${otherBranches.map((name) => opt(name, name)).join("")}</select>`)}
+    </details><details><summary>Research and edit budgets</summary><label class="chip-check"><input name="allowHistory" type="checkbox"> Include rejected or superseded material when explicitly requested by an author</label><label class="chip-check"><input name="research" type="checkbox"> Permit public-source research on specific hosts</label>${field("Research hostnames (comma separated)", '<input name="allowHosts" placeholder="archive.example.org">')}${field("Maximum bytes per research request", '<input type="number" name="maxResearchBytes" value="200000" min="1" max="2000000">')}${field("Maximum automatic edit operations", '<input type="number" name="maxOperations" value="10" min="1" max="100">')}</details><button class="primary">Issue grant</button></form>`,
   );
 }
 export async function saveGrant(form: HTMLFormElement) {
@@ -109,6 +118,18 @@ export async function saveGrant(form: HTMLFormElement) {
     throw Error(
       "Research proposes sources, so select an author proposal or edit grant.",
     );
+  const compareBranches = new FormData(form).getAll("compareBranches").map(String);
+  const workflows = [
+    ...(f.importSource === "on" ? ["import"] : []),
+    ...(f.reviewProposals === "on" ? ["review"] : []),
+    ...(f.previewAudience === "on" ? ["audience"] : []),
+    ...(compareBranches.length ? ["compare"] : []),
+  ];
+  if (workflows.length && f.view !== "author")
+    throw Error("These agent workflows require the author viewpoint.");
+  if (f.importSource === "on" && !actions.includes("propose"))
+    throw Error("Source import requires permission to propose changes.");
+  actions.push(...workflows);
   const hosts = f.allowHosts
     .split(",")
     .map((x) => x.trim())
@@ -128,6 +149,7 @@ export async function saveGrant(form: HTMLFormElement) {
     reveal: ctx.reveal,
     actions,
     allowedIds: new FormData(form).getAll("allowedIds"),
+    ...(compareBranches.length ? { compareBranches } : {}),
     ttlMinutes: Number(f.ttlMinutes),
     maxCalls: Number(f.maxCalls),
   });
